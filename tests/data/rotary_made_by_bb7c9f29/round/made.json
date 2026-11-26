@@ -1,0 +1,55 @@
+{
+ "doc": "REVIEW ONLY NOT FOR MACHINE - cards2 round",
+ "made_by": "the engine of record bb7c9f29791b321799245546d2fffc4dc620b32f (unchanged), tools/jobs.py in the cards-rotary-2 lane, 2026-11-17 14:37:26",
+ "unchanged_engine": {
+  "all_green": true,
+  "lights": {
+   "op1/rough": "green | PASS (own audit + CozyCheck)",
+   "op1/rest": "green | PASS (own audit + CozyCheck)",
+   "op1/deep": "green | PASS (own audit + CozyCheck)",
+   "op1/main": "green | PASS (own audit + CozyCheck)"
+  },
+  "publish": "PUBLISHED"
+ },
+ "inputs_hash_at_home": {
+  "op1/rough": {
+   "stored": "10f2750604985b54",
+   "engine": "10f2750604985b54",
+   "frozen": "10f2750604985b54"
+  },
+  "op1/rest": {
+   "stored": "37fc13e89b8ee71e",
+   "engine": "37fc13e89b8ee71e",
+   "frozen": "37fc13e89b8ee71e"
+  },
+  "op1/deep": {
+   "stored": "038d5384f424d6f0",
+   "engine": "038d5384f424d6f0",
+   "frozen": "038d5384f424d6f0"
+  },
+  "op1/main": {
+   "stored": "46fd0d0550d925b8",
+   "engine": "46fd0d0550d925b8",
+   "frozen": "46fd0d0550d925b8"
+  }
+ },
+ "programs": {
+  "op1/rough": {
+   "file": "cam/vector/op1_rough-20261117-143728/NC/11-17-2026 REVIEW ONLY, NOT FOR MACHINE - cards2 round Rotary Projection Rough.nc",
+   "sha256": "533beb69917b2646367ba4e0063578596009c75f9f47260a09e179c9f159a9a6"
+  },
+  "op1/rest": {
+   "file": "cam/vector/op1_rest-20261117-143745/NC/11-17-2026 REVIEW ONLY, NOT FOR MACHINE - cards2 round Rotary Projection Rest Rough.nc",
+   "sha256": "fc1a47209aefffb5f8ba097f4fdaee1191dfc59ff857c2993b53fc635512429d"
+  },
+  "op1/deep": {
+   "file": "cam/vector/op1_deep-20261117-143811/NC/11-17-2026 REVIEW ONLY, NOT FOR MACHINE - cards2 round Rotary Projection Deep Finish.nc",
+   "sha256": "9586ab34d4b05757f1ec27077754aa6937bf9a818dd290254718af406c902fed"
+  },
+  "op1/main": {
+   "file": "cam/vector/op1_main-20261117-143946/NC/11-17-2026 REVIEW ONLY, NOT FOR MACHINE - cards2 round Rotary Projection Detail Finish.nc",
+   "sha256": "1cab45300054fa71388b9bf9d4c2196deb29790723e2ae90b932ff7a4433c99b"
+  }
+ },
+ "note": "{STORE} = the store folder the job was made in; the test writes its own there and stamps each record's inputs hash with the frozen bb7c9f29 formula for that folder. Nothing else in these files was changed."
+}

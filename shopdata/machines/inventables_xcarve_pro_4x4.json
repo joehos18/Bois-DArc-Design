@@ -1,0 +1,63 @@
+{
+  "id": "inventables_xcarve_pro_4x4",
+  "short": "X-Carve",
+  "name": "Inventables X-Carve Pro 4x4 (GRBL)",
+  "version": 1,
+  "units": "in",
+  "controller": "Inventables X-Carve Pro GRBL 1.1 (inch)",
+  "post": "grbl_inch",
+  "extension": ".nc",
+  "cutting_area": {
+    "x": 48.0,
+    "y": 48.0,
+    "z": 4.0,
+    "note": "Inventables X-Carve Pro 4 x 4 ft"
+  },
+  "spindle": {
+    "kw": 1.5,
+    "max_rpm": 24000,
+    "program_dwell": "G4 P2.0 (seconds)"
+  },
+  "words": {
+    "supported_g": [
+      "G0",
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "G17",
+      "G18",
+      "G19",
+      "G20",
+      "G21",
+      "G28",
+      "G53",
+      "G54",
+      "G55",
+      "G56",
+      "G57",
+      "G58",
+      "G59",
+      "G90",
+      "G91",
+      "G94"
+    ],
+    "supported_m": [
+      "M0",
+      "M3",
+      "M5",
+      "M6",
+      "M8",
+      "M9",
+      "M30"
+    ],
+    "work_offsets": [
+      "G54",
+      "G55",
+      "G56",
+      "G57",
+      "G58",
+      "G59"
+    ]
+  }
+}

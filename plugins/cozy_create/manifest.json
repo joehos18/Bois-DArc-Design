@@ -1,0 +1,4 @@
+{"name": "cozy_create", "version": "1.0", "author": "Rowan", "api": "1",
+ "adds": ["importer"], "menu": "Relief", "label": "Cozy Create (picture to relief)",
+ "description": "Picture -> relief heightmap with a local engine (Marigold V2 on Area51) -> the heightmap GATE at the real carved size. Runs the shop's own marigold_relief.py; writes only into its job folder.",
+ "entry": "plugin:run", "permissions": ["read_model", "write_files", "run_programs"], "time_limit_s": 1800}

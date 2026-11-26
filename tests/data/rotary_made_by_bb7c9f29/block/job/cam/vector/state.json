@@ -1,0 +1,162 @@
+{
+ "op1/rough": {
+  "inputs_hash": "eb2f2d95b7c70585",
+  "file": "{STORE}\\REVIEW ONLY NOT FOR MACHINE - cards2 blockE\\cam\\vector\\op1_rough-20261117-150958\\NC\\11-17-2026 REVIEW ONLY, NOT FOR MACHINE - cards2 blockE Rotary Projection Rough.nc",
+  "sha": "873f19116445a12c",
+  "tool": 1,
+  "pass_": true,
+  "fails": [],
+  "audit": {
+   "pass_": true,
+   "gouge_in": 0.0,
+   "uncut_pct": null,
+   "design_mean_left_in": 0.30289
+  },
+  "cozycheck": {
+   "pass_": true,
+   "masso_min": 2.1
+  },
+  "masso_min": 2.1,
+  "time": "2026-11-17 15:10:09",
+  "why": {
+   "tool": "T7 EANOSIC E231 1/4 ball (SHOP-027) finishes along X at every A step, dropped radially onto the part",
+   "rough_tool": "T1 SpeTool W02012 1/2 compression (SHOP-010) roughs the bulk in radius levels, all round each level",
+   "rest_tool": "T2 rest-roughs only what T1 left, never below what T7 will leave (Joe 10-22: tool changes are fine)",
+   "deep_rough_tool": "Joe's choice: 0 (the helper said 47)",
+   "deep_tool": "T29 Amana 46493 1/2 ball, long reach (SHOP-023) finishes the deep places (150 IPM: stuck out further, lighter), then T7 the detail wherever it reaches",
+   "allowance": "the roughs stay 0.02 off the part (each bit's whole shape dropped onto it)",
+   "stepover": "finish passes 0.04 apart round the part's biggest radius (closer everywhere nearer the axis)",
+   "reach": "each bit goes no deeper below the highest part wood under its holder than it reaches: a long Amana its stick-out (7 in / 6 in less the collet's grip, + 1-3/8 in the extender), any other bit its flute; what no bit reaches stays wood (the program says how much) - never forced",
+   "rough_feeds": "the bulk: 150 IPM, 0.25 a level (pine: the proven T1B leg rotary numbers); the long T47 and the 1/4 rest 1/8 a level (stuck out further / a smaller bit); pine - each wood its own feeds",
+   "angle": "rows ALONG X at a fixed A; A turns only between rows, in G93 (shop rule, T1B legs)",
+   "feed": "pine: the proven T1B leg rotary numbers: feed 200, plunge 30 ipm",
+   "plunge": "pine: the proven T1B leg rotary numbers: feed 200, plunge 30 ipm",
+   "depth_per_pass": "0.125 per pass (pine: the proven T1B leg rotary numbers)"
+  },
+  "gen": "cozy-vector-1",
+  "folder": "{STORE}\\REVIEW ONLY NOT FOR MACHINE - cards2 blockE\\cam\\vector\\op1_rough-20261117-150958",
+  "picture": "{STORE}\\REVIEW ONLY NOT FOR MACHINE - cards2 blockE\\cam\\vector\\op1_rough-20261117-150958\\own_rotary\\rotary_wood.png",
+  "own_picture": "{STORE}\\REVIEW ONLY NOT FOR MACHINE - cards2 blockE\\cam\\vector\\op1_rough-20261117-150958\\own_rotary\\rotary_wood.png",
+  "pass": true
+ },
+ "op1/rest": {
+  "inputs_hash": "b11101b61e8608b3",
+  "file": "{STORE}\\REVIEW ONLY NOT FOR MACHINE - cards2 blockE\\cam\\vector\\op1_rest-20261117-151009\\NC\\11-17-2026 REVIEW ONLY, NOT FOR MACHINE - cards2 blockE Rotary Projection Rest Rough.nc",
+  "sha": "b8074f92232a004c",
+  "tool": 2,
+  "pass_": true,
+  "fails": [],
+  "audit": {
+   "pass_": true,
+   "gouge_in": 0.0,
+   "uncut_pct": null,
+   "design_mean_left_in": 0.29873
+  },
+  "cozycheck": {
+   "pass_": true,
+   "masso_min": 12.2
+  },
+  "masso_min": 12.2,
+  "time": "2026-11-17 15:10:22",
+  "why": {
+   "tool": "T7 EANOSIC E231 1/4 ball (SHOP-027) finishes along X at every A step, dropped radially onto the part",
+   "rough_tool": "T1 SpeTool W02012 1/2 compression (SHOP-010) roughs the bulk in radius levels, all round each level",
+   "rest_tool": "T2 rest-roughs only what T1 left, never below what T7 will leave (Joe 10-22: tool changes are fine)",
+   "deep_rough_tool": "Joe's choice: 0 (the helper said 47)",
+   "deep_tool": "T29 Amana 46493 1/2 ball, long reach (SHOP-023) finishes the deep places (150 IPM: stuck out further, lighter), then T7 the detail wherever it reaches",
+   "allowance": "the roughs stay 0.02 off the part (each bit's whole shape dropped onto it)",
+   "stepover": "finish passes 0.04 apart round the part's biggest radius (closer everywhere nearer the axis)",
+   "reach": "each bit goes no deeper below the highest part wood under its holder than it reaches: a long Amana its stick-out (7 in / 6 in less the collet's grip, + 1-3/8 in the extender), any other bit its flute; what no bit reaches stays wood (the program says how much) - never forced",
+   "rough_feeds": "the bulk: 150 IPM, 0.25 a level (pine: the proven T1B leg rotary numbers); the long T47 and the 1/4 rest 1/8 a level (stuck out further / a smaller bit); pine - each wood its own feeds",
+   "angle": "rows ALONG X at a fixed A; A turns only between rows, in G93 (shop rule, T1B legs)",
+   "feed": "pine: the proven T1B leg rotary numbers: feed 200, plunge 30 ipm",
+   "plunge": "pine: the proven T1B leg rotary numbers: feed 200, plunge 30 ipm",
+   "depth_per_pass": "0.125 per pass (pine: the proven T1B leg rotary numbers)"
+  },
+  "gen": "cozy-vector-1",
+  "folder": "{STORE}\\REVIEW ONLY NOT FOR MACHINE - cards2 blockE\\cam\\vector\\op1_rest-20261117-151009",
+  "picture": "{STORE}\\REVIEW ONLY NOT FOR MACHINE - cards2 blockE\\cam\\vector\\op1_rest-20261117-151009\\own_rotary\\rotary_wood.png",
+  "own_picture": "{STORE}\\REVIEW ONLY NOT FOR MACHINE - cards2 blockE\\cam\\vector\\op1_rest-20261117-151009\\own_rotary\\rotary_wood.png",
+  "pass": true
+ },
+ "op1/deep": {
+  "inputs_hash": "194490c40d903a87",
+  "file": "{STORE}\\REVIEW ONLY NOT FOR MACHINE - cards2 blockE\\cam\\vector\\op1_deep-20261117-151022\\NC\\11-17-2026 REVIEW ONLY, NOT FOR MACHINE - cards2 blockE Rotary Projection Deep Finish.nc",
+  "sha": "a2aadb3642b80a5e",
+  "tool": 29,
+  "pass_": true,
+  "fails": [],
+  "audit": {
+   "pass_": true,
+   "gouge_in": 0.0,
+   "uncut_pct": null,
+   "design_mean_left_in": 0.27764
+  },
+  "cozycheck": {
+   "pass_": true,
+   "masso_min": 4.4
+  },
+  "masso_min": 4.4,
+  "time": "2026-11-17 15:11:17",
+  "why": {
+   "tool": "T7 EANOSIC E231 1/4 ball (SHOP-027) finishes along X at every A step, dropped radially onto the part",
+   "rough_tool": "T1 SpeTool W02012 1/2 compression (SHOP-010) roughs the bulk in radius levels, all round each level",
+   "rest_tool": "T2 rest-roughs only what T1 left, never below what T7 will leave (Joe 10-22: tool changes are fine)",
+   "deep_rough_tool": "Joe's choice: 0 (the helper said 47)",
+   "deep_tool": "T29 Amana 46493 1/2 ball, long reach (SHOP-023) finishes the deep places (150 IPM: stuck out further, lighter), then T7 the detail wherever it reaches",
+   "allowance": "the roughs stay 0.02 off the part (each bit's whole shape dropped onto it)",
+   "stepover": "finish passes 0.04 apart round the part's biggest radius (closer everywhere nearer the axis)",
+   "reach": "each bit goes no deeper below the highest part wood under its holder than it reaches: a long Amana its stick-out (7 in / 6 in less the collet's grip, + 1-3/8 in the extender), any other bit its flute; what no bit reaches stays wood (the program says how much) - never forced",
+   "rough_feeds": "the bulk: 150 IPM, 0.25 a level (pine: the proven T1B leg rotary numbers); the long T47 and the 1/4 rest 1/8 a level (stuck out further / a smaller bit); pine - each wood its own feeds",
+   "angle": "rows ALONG X at a fixed A; A turns only between rows, in G93 (shop rule, T1B legs)",
+   "feed": "pine: the proven T1B leg rotary numbers: feed 200, plunge 30 ipm",
+   "plunge": "pine: the proven T1B leg rotary numbers: feed 200, plunge 30 ipm",
+   "depth_per_pass": "0.125 per pass (pine: the proven T1B leg rotary numbers)"
+  },
+  "gen": "cozy-vector-1",
+  "folder": "{STORE}\\REVIEW ONLY NOT FOR MACHINE - cards2 blockE\\cam\\vector\\op1_deep-20261117-151022",
+  "picture": "{STORE}\\REVIEW ONLY NOT FOR MACHINE - cards2 blockE\\cam\\vector\\op1_deep-20261117-151022\\own_rotary\\rotary_wood.png",
+  "own_picture": "{STORE}\\REVIEW ONLY NOT FOR MACHINE - cards2 blockE\\cam\\vector\\op1_deep-20261117-151022\\own_rotary\\rotary_wood.png",
+  "pass": true
+ },
+ "op1/main": {
+  "inputs_hash": "129373290786d8ee",
+  "file": "{STORE}\\REVIEW ONLY NOT FOR MACHINE - cards2 blockE\\cam\\vector\\op1_main-20261117-151117\\NC\\11-17-2026 REVIEW ONLY, NOT FOR MACHINE - cards2 blockE Rotary Projection Detail Finish.nc",
+  "sha": "1477bd2888e3b572",
+  "tool": 7,
+  "pass_": true,
+  "fails": [],
+  "audit": {
+   "pass_": true,
+   "gouge_in": 0.0,
+   "uncut_pct": null,
+   "design_mean_left_in": 0.27578
+  },
+  "cozycheck": {
+   "pass_": true,
+   "masso_min": 9.8
+  },
+  "masso_min": 9.8,
+  "time": "2026-11-17 15:11:51",
+  "why": {
+   "tool": "T7 EANOSIC E231 1/4 ball (SHOP-027) finishes along X at every A step, dropped radially onto the part",
+   "rough_tool": "T1 SpeTool W02012 1/2 compression (SHOP-010) roughs the bulk in radius levels, all round each level",
+   "rest_tool": "T2 rest-roughs only what T1 left, never below what T7 will leave (Joe 10-22: tool changes are fine)",
+   "deep_rough_tool": "Joe's choice: 0 (the helper said 47)",
+   "deep_tool": "T29 Amana 46493 1/2 ball, long reach (SHOP-023) finishes the deep places (150 IPM: stuck out further, lighter), then T7 the detail wherever it reaches",
+   "allowance": "the roughs stay 0.02 off the part (each bit's whole shape dropped onto it)",
+   "stepover": "finish passes 0.04 apart round the part's biggest radius (closer everywhere nearer the axis)",
+   "reach": "each bit goes no deeper below the highest part wood under its holder than it reaches: a long Amana its stick-out (7 in / 6 in less the collet's grip, + 1-3/8 in the extender), any other bit its flute; what no bit reaches stays wood (the program says how much) - never forced",
+   "rough_feeds": "the bulk: 150 IPM, 0.25 a level (pine: the proven T1B leg rotary numbers); the long T47 and the 1/4 rest 1/8 a level (stuck out further / a smaller bit); pine - each wood its own feeds",
+   "angle": "rows ALONG X at a fixed A; A turns only between rows, in G93 (shop rule, T1B legs)",
+   "feed": "pine: the proven T1B leg rotary numbers: feed 200, plunge 30 ipm",
+   "plunge": "pine: the proven T1B leg rotary numbers: feed 200, plunge 30 ipm",
+   "depth_per_pass": "0.125 per pass (pine: the proven T1B leg rotary numbers)"
+  },
+  "gen": "cozy-vector-1",
+  "folder": "{STORE}\\REVIEW ONLY NOT FOR MACHINE - cards2 blockE\\cam\\vector\\op1_main-20261117-151117",
+  "picture": "{STORE}\\REVIEW ONLY NOT FOR MACHINE - cards2 blockE\\cam\\vector\\op1_main-20261117-151117\\own_rotary\\rotary_wood.png",
+  "own_picture": "{STORE}\\REVIEW ONLY NOT FOR MACHINE - cards2 blockE\\cam\\vector\\op1_main-20261117-151117\\own_rotary\\rotary_wood.png",
+  "pass": true
+ }
+}

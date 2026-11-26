@@ -1,0 +1,56 @@
+[
+ {
+  "run": "20261017-070320",
+  "folder": "/path/to/workspace\\Claude\\cozycad\\projects\\Dresser Door\\cam\\20261017-070320",
+  "all_pass": true,
+  "files": [
+   "10-17-2026 Dresser Door Rail Bottom.nc",
+   "10-17-2026 Dresser Door Rail Tenons.nc",
+   "10-17-2026 Dresser Door Rail Top.nc",
+   "10-17-2026 Dresser Door Stile Left.nc",
+   "10-17-2026 Dresser Door Stile Right.nc",
+   "10-17-2026 Dresser Door Panel Cutout.nc",
+   "10-17-2026 Dresser Door Panel Detail.nc",
+   "10-17-2026 Dresser Door Panel Fine Detail.nc",
+   "10-17-2026 Dresser Door Panel Finish.nc",
+   "10-17-2026 Dresser Door Panel Rough.nc"
+  ],
+  "seconds": 161.7
+ },
+ {
+  "run": "20261017-070853",
+  "folder": "/path/to/workspace\\Claude\\cozycad\\projects\\Dresser Door\\cam\\20261017-070853",
+  "all_pass": true,
+  "files": [
+   "10-17-2026 Dresser Door Rail Bottom.nc",
+   "10-17-2026 Dresser Door Rail Tenons.nc",
+   "10-17-2026 Dresser Door Rail Top.nc",
+   "10-17-2026 Dresser Door Stile Left.nc",
+   "10-17-2026 Dresser Door Stile Right.nc",
+   "10-17-2026 Dresser Door Panel Cutout.nc",
+   "10-17-2026 Dresser Door Panel Detail.nc",
+   "10-17-2026 Dresser Door Panel Fine Detail.nc",
+   "10-17-2026 Dresser Door Panel Finish.nc",
+   "10-17-2026 Dresser Door Panel Rough.nc"
+  ],
+  "seconds": 161.2
+ },
+ {
+  "run": "20261017-072530",
+  "folder": "/path/to/workspace\\Claude\\cozycad\\projects\\Dresser Door\\cam\\20261017-072530",
+  "all_pass": true,
+  "files": [
+   "10-17-2026 Dresser Door Rail Bottom.nc",
+   "10-17-2026 Dresser Door Rail Tenons.nc",
+   "10-17-2026 Dresser Door Rail Top.nc",
+   "10-17-2026 Dresser Door Stile Left.nc",
+   "10-17-2026 Dresser Door Stile Right.nc",
+   "10-17-2026 Dresser Door Panel Cutout.nc",
+   "10-17-2026 Dresser Door Panel Detail.nc",
+   "10-17-2026 Dresser Door Panel Fine Detail.nc",
+   "10-17-2026 Dresser Door Panel Finish.nc",
+   "10-17-2026 Dresser Door Panel Rough.nc"
+  ],
+  "seconds": 163.9
+ }
+]

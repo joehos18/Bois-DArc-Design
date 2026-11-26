@@ -1,0 +1,70 @@
+{
+  "id": "avid_cnc_pro4896_ex",
+  "short": "Avid",
+  "name": "Avid CNC PRO4896 / PRO4848 (EX Centroid / Mach4)",
+  "version": 1,
+  "units": "in",
+  "controller": "Avid CNC EX (Centroid Acorn) / Mach4, inch",
+  "post": "avid_ex_in",
+  "extension": ".nc",
+  "cutting_area": {
+    "x": 48.5,
+    "y": 96.5,
+    "z": 8.0,
+    "note": "Avid PRO4896 full 4 x 8 ft sheet envelope"
+  },
+  "spindle": {
+    "kw": 3.0,
+    "max_rpm": 24000,
+    "program_dwell": "G4 P2.0 (seconds)"
+  },
+  "words": {
+    "supported_g": [
+      "G0",
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "G17",
+      "G18",
+      "G19",
+      "G20",
+      "G21",
+      "G28",
+      "G40",
+      "G43",
+      "G49",
+      "G53",
+      "G54",
+      "G55",
+      "G56",
+      "G57",
+      "G58",
+      "G59",
+      "G80",
+      "G90",
+      "G91",
+      "G93",
+      "G94"
+    ],
+    "supported_m": [
+      "M0",
+      "M1",
+      "M3",
+      "M5",
+      "M6",
+      "M7",
+      "M8",
+      "M9",
+      "M30"
+    ],
+    "work_offsets": [
+      "G54",
+      "G55",
+      "G56",
+      "G57",
+      "G58",
+      "G59"
+    ]
+  }
+}

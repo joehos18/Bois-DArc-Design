@@ -1,0 +1,1 @@
+Send to Bois D'Arc Design - Exports the active VCarve Pro job (material stock, 2D vectors as DXF/SVG, and all toolpaths with tools, depths, and feeds) directly into Bois D'Arc Design.

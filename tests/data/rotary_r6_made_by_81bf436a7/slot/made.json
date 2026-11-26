@@ -1,0 +1,66 @@
+{
+ "doc": "REVIEW ONLY NOT FOR MACHINE - r6 slot",
+ "made_by": "the engine before R6 81bf436a7524ed9abb2f6754a303d4d49cfe3587, tools/jobs_r6.py in the cards-rotary-2 lane, 2026-11-18 11:36:16",
+ "before_r6": {
+  "all_green": false,
+  "lights": {
+   "op1/rough": "green | PASS (own audit + CozyCheck)",
+   "op1/rest": "green | PASS with 1 warning(s) (own audit + CozyCheck): WARNING, not refused: 1 plunge(s) deeper into wood than T2's limit of 0.25 in (1/4) (straight down, steeper than 60 deg, or in steps with no travel between) - first at line 49: 0.275 in (9/32) deep at X 0.000, A 177.325, meeting 0.0036 cu in of wood = 26 % of what T2 would take plunging that deep into solid wood; the deepest at line 49: 0.275 in (9/32) deep at X 0.000, A 177.325, meeting 0.0036 cu in of wood = 26 % of what T2 would take plunging that deep into solid wood; the most wood at line 49: 0.275 in (9/32) deep at X 0.000, A 177.325, meeting 0.0036 cu in of wood = 26 % of what T2 would take plunging that deep into solid wood",
+   "op1/deep": "green | PASS (own audit + CozyCheck)",
+   "op1/main": "red | own audit (rotary sim vs the wrapped design): T7 OVERLOADED: 1 pass(es) take a bigger cross-section of wood than this bit's limit of 0.0625 sq in (396 places over it by more than the 0.0001 sq in measuring allowance; a cut AT the limit passes) - the most 0.1284 sq in at line 117 (X 3.750, A 356.943, tip 0.7999 from the centreline), where the wood stood 0.562 in (9/16) over the tip; first over the limit at line 117 (0.0636 sq in at X 3.950); CozyCheck M4 rotary: T7 OVERLOADED: 1 pass(es) take a bigger cross-section of wood than this bit's limit of 0.0625 sq in (396 places over it by more than the 0.0001 sq in measuring allowance; a cut AT the limit passes) - the most 0.1284 sq in at line 117 (X 3.750, A 356.943, tip 0.7999 from the centreline), where the wood stood 0.562 in (9/16) over the tip; first over the limit at line 117 (0.0636 sq in at X 3.950)"
+  }
+ },
+ "inputs_hash_at_home": {
+  "op1/rough": {
+   "stored": "b5ff40c8b86cf3c8",
+   "engine": "b5ff40c8b86cf3c8",
+   "frozen": "b5ff40c8b86cf3c8"
+  },
+  "op1/rest": {
+   "stored": "fe2fea68a3a43970",
+   "engine": "fe2fea68a3a43970",
+   "frozen": "fe2fea68a3a43970"
+  },
+  "op1/deep": {
+   "stored": "9949b7ac535015b8",
+   "engine": "9949b7ac535015b8",
+   "frozen": "9949b7ac535015b8"
+  },
+  "op1/main": {
+   "stored": "255151ef28647564",
+   "engine": "255151ef28647564",
+   "frozen": "255151ef28647564"
+  }
+ },
+ "programs": {
+  "op1/rough": {
+   "file": "cam/vector/op1_rough-20261118-113618/NC/11-17-2026 REVIEW ONLY, NOT FOR MACHINE - r6 slot Rotary Projection Rough.nc",
+   "sha256": "32d6a078a1219cf97271c87dfe034c5e4679598fbd5ee9695469a53746403a06",
+   "pass_": true,
+   "max_load_in2": 0.0382,
+   "load_limit_in2": 0.125
+  },
+  "op1/rest": {
+   "file": "cam/vector/op1_rest-20261118-113634/NC/11-17-2026 REVIEW ONLY, NOT FOR MACHINE - r6 slot Rotary Projection Rest Rough.nc",
+   "sha256": "d446773b8bcd412bad9a8bcd692be26e721ea01ac1e135040b655decf99449be",
+   "pass_": true,
+   "max_load_in2": 0.0335,
+   "load_limit_in2": 0.0625
+  },
+  "op1/deep": {
+   "file": "cam/vector/op1_deep-20261118-113639/NC/11-17-2026 REVIEW ONLY, NOT FOR MACHINE - r6 slot Rotary Projection Deep Finish.nc",
+   "sha256": "3d6a80f6edf64ebc522c877c0869afe9f5b89a6857454e63b8c5e29849389c3c",
+   "pass_": true,
+   "max_load_in2": 0.0068,
+   "load_limit_in2": 0.125
+  },
+  "op1/main": {
+   "file": "cam/vector/op1_main-20261118-113837/NC/11-17-2026 REVIEW ONLY, NOT FOR MACHINE - r6 slot Rotary Projection Detail Finish.nc",
+   "sha256": "66c57a1315b710c1f258ed984669b587a881587a915d4900f9aa48959d261960",
+   "pass_": false,
+   "max_load_in2": 0.1284,
+   "load_limit_in2": 0.0625
+  }
+ },
+ "note": "{STORE} = the store folder the job was made in; the test writes its own there and stamps each record's inputs hash with the frozen 81bf436a7 formula for that folder. Nothing else in these files was changed."
+}

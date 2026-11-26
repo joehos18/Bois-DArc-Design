@@ -1,0 +1,47 @@
+{
+ "title": "Esme: your first board in Bois D'Arc Design",
+ "stem": "Esme Lesson - Your First Board",
+ "about": "Lesson 1 of the how-to series (10-23). Joe can change any line: say = what Esme says, caption = the bar on screen, do = real clicks. The check step measures the board and stops the take if it is not 12 x 6 x 3/4.",
+ "steps": [
+  {
+   "title": "Welcome",
+   "caption": "Esme - your first board in Bois D'Arc Design",
+   "say": "Hi, I'm Esme. Let's make our first board in Bois D'Arc Design: a piece of pine twelve inches long, six inches wide and three quarters thick.",
+   "do": [],
+   "pause": 1.0
+  },
+  {
+   "title": "Start a sketch",
+   "caption": "Create Sketch, then click the floor plane",
+   "say": "Every part starts as a sketch. Click Create Sketch, then click the flat plane on the floor.",
+   "do": [{"click": "sketch.create"}, {"hold": 0.5}, {"pick": {"plane": "XY"}}, {"hold": 1}]
+  },
+  {
+   "title": "Draw the board",
+   "caption": "Rectangle: click a corner, type 12 in, Tab, 6 in, Enter",
+   "say": "Pick the rectangle, click the first corner at the center mark, then type the sizes. Twelve inches, Tab, six inches, and Enter. Typing the sizes means the board is exactly right.",
+   "do": [{"click": "sketch.rectangle.two_point"}, {"hold": 0.5}, {"pick": {"sketch_in": [0, 0]}}, {"hold": 0.5},
+          {"type": "12 in"}, {"key": "Tab"}, {"type": "6 in"}, {"hold": 0.5}, {"key": "Enter"}, {"hold": 0.5}, {"key": "Escape"},
+          {"view": "top"}, {"hold": 1}]
+  },
+  {
+   "title": "Finish the sketch",
+   "caption": "Finish Sketch",
+   "say": "That's our outline. Click Finish Sketch.",
+   "do": [{"click": "sketch.finish"}, {"hold": 1}]
+  },
+  {
+   "title": "Give it thickness",
+   "caption": "Extrude: Distance 3/4 in, then OK",
+   "say": "Now Extrude turns the outline into wood. Click Extrude, set the distance to three quarters of an inch, and click OK.",
+   "do": [{"click": "solid.extrude"}, {"hold": 0.8}, {"set": {"Distance": "3/4 in"}}, {"hold": 0.8}, {"click": "dialog:OK"}, {"hold": 1},
+          {"view": "iso"}, {"hold": 1}]
+  },
+  {
+   "title": "Check it",
+   "caption": "12 x 6 x 3/4 in - pine",
+   "say": "And there's our board, twelve by six by three quarters, in pine. Next time we'll cut a dado across it.",
+   "do": [{"check": {"body": "Body1", "size_in": [12, 6, 0.75]}}, {"hold": 2}]
+  }
+ ]
+}

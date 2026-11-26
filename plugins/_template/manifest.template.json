@@ -1,0 +1,4 @@
+{"name": "_template", "version": "0.1", "author": "your name", "api": "1",
+ "adds": ["cam_strategy"], "menu": "CAM", "label": "Template board cut-out",
+ "description": "Starter plugin: a rectangular cut-out with tabs. Copy the folder, rename it, rename this file to manifest.json.",
+ "entry": "plugin:run", "permissions": ["read_model", "write_files"], "time_limit_s": 600}

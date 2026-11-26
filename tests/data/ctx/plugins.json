@@ -1,0 +1,110 @@
+{
+ "cozycheck": {
+  "folder": "/path/to/workspace\\Claude\\cozycad\\plugins\\cozycheck",
+  "manifest": {
+   "name": "cozycheck",
+   "version": "1.0",
+   "author": "Rowan",
+   "api": "1",
+   "adds": [
+    "check"
+   ],
+   "menu": "Verify",
+   "label": "CozyCheck",
+   "description": "Our G-code checker for the OneFinity + Masso G3: Masso words, travel, rapids into wood, bit load, plunges, jig floor, time, simulated wood picture. Runs /path/to/workspace/Claude/cozycheck/cozycheck.py (read-only import).",
+   "entry": "plugin:run",
+   "permissions": [
+    "read_model",
+    "write_files"
+   ],
+   "time_limit_s": 3600
+  },
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "enabled": true,
+  "menu": "Verify",
+  "label": "CozyCheck"
+ },
+ "joinery": {
+  "folder": "/path/to/workspace\\Claude\\cozycad\\plugins\\joinery",
+  "manifest": {
+   "name": "joinery",
+   "version": "1.0",
+   "author": "Rowan",
+   "api": "1",
+   "adds": [
+    "cam_strategy"
+   ],
+   "menu": "CAM",
+   "label": "Joinery from the model",
+   "description": "Pockets for every cut that opens onto the UP face (mortises, rabbets, dados, grooves), handedness guard, open-edge rule, 1/8 per pass at 100 IPM; tenons on the vertical leaf. The dresser's joinery_cam, copied into Cozy CAD.",
+   "entry": "plugin:run",
+   "permissions": [
+    "read_model",
+    "write_files"
+   ],
+   "time_limit_s": 1800
+  },
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "enabled": true,
+  "menu": "CAM",
+  "label": "Joinery from the model"
+ },
+ "relief_nc": {
+  "folder": "/path/to/workspace\\Claude\\cozycad\\plugins\\relief_nc",
+  "manifest": {
+   "name": "relief_nc",
+   "version": "1.0",
+   "author": "Rowan",
+   "api": "1",
+   "adds": [
+    "cam_strategy"
+   ],
+   "menu": "CAM",
+   "label": "Relief CAM",
+   "description": "Carved / moulded boards from a heightfield: rough (zig-zag both ways), 1/4 ball finish, 1/8 + 1/16 tapered-ball rest passes, cut-out with tabs. The shop's relief_nc (designs/grain), copied into Cozy CAD.",
+   "entry": "plugin:run",
+   "permissions": [
+    "read_model",
+    "write_files"
+   ],
+   "time_limit_s": 3600
+  },
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "enabled": true,
+  "menu": "CAM",
+  "label": "Relief CAM"
+ },
+ "rotary": {
+  "folder": "/path/to/workspace\\Claude\\cozycad\\plugins\\rotary",
+  "manifest": {
+   "name": "rotary",
+   "version": "1.0",
+   "author": "Rowan",
+   "api": "1",
+   "adds": [
+    "cam_strategy"
+   ],
+   "menu": "CAM",
+   "label": "Rotary legs (Revolution, chuck LEFT)",
+   "description": "Cabriole leg on the Onefinity Revolution: drop-cutter along X at fixed A, A steps at the pass ends (G93), its own gouge check. T1B leg_rotary_cam, copied into Cozy CAD with its STL snapshot.",
+   "entry": "plugin:run",
+   "permissions": [
+    "read_model",
+    "write_files"
+   ],
+   "time_limit_s": 3600
+  },
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "enabled": true,
+  "menu": "CAM",
+  "label": "Rotary legs (Revolution, chuck LEFT)"
+ }
+}

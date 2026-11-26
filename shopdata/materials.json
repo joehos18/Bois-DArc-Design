@@ -1,0 +1,103 @@
+{
+ "version": 1,
+ "units": "in",
+ "note": "movement = tangential dimensional change per 1 % moisture change (USDA Wood Handbook); design swing 5 % MC",
+ "materials": {
+  "pine": {
+   "name": "Eastern white pine",
+   "movement_tangential": 0.0022,
+   "movement_radial": 0.0012,
+   "design_mc_swing": 5,
+   "density_lb_ft3": 25,
+   "carving": "soft; crisp detail needs the R1/32 rest pass; fuzzes on downhill passes - zig-zag both ways",
+   "default": true,
+   "E_gpa": 8.5,
+   "MOR_mpa": 59,
+   "strength_source": "USDA Wood Handbook Table 5-3a, eastern white pine, clear wood at 12 % MC (along the grain)"
+  },
+  "syp": {
+   "name": "Southern yellow pine",
+   "movement_tangential": 0.00263,
+   "movement_radial": 0.00166,
+   "design_mc_swing": 5,
+   "density_lb_ft3": 36,
+   "carving": "hard latewood bands - lighter detail passes",
+   "E_gpa": 12.3,
+   "MOR_mpa": 88,
+   "strength_source": "USDA Wood Handbook Table 5-3a, loblolly pine, clear wood at 12 % MC (along the grain)"
+  },
+  "poplar": {
+   "name": "Yellow poplar",
+   "movement_tangential": 0.00289,
+   "movement_radial": 0.00158,
+   "design_mc_swing": 5,
+   "density_lb_ft3": 29,
+   "carving": "paint grade",
+   "E_gpa": 10.9,
+   "MOR_mpa": 70,
+   "strength_source": "USDA Wood Handbook Table 5-3a, yellow-poplar, clear wood at 12 % MC (along the grain)"
+  },
+  "red_oak": {
+   "name": "Red oak",
+   "movement_tangential": 0.00369,
+   "movement_radial": 0.00158,
+   "design_mc_swing": 5,
+   "density_lb_ft3": 44,
+   "carving": "open grain",
+   "E_gpa": 12.5,
+   "MOR_mpa": 99,
+   "strength_source": "USDA Wood Handbook Table 5-3a, northern red oak, clear wood at 12 % MC (along the grain)"
+  },
+  "white_oak": {
+   "name": "White oak",
+   "movement_tangential": 0.00365,
+   "movement_radial": 0.0018,
+   "design_mc_swing": 5,
+   "density_lb_ft3": 47,
+   "carving": "open grain",
+   "E_gpa": 12.3,
+   "MOR_mpa": 105,
+   "strength_source": "USDA Wood Handbook Table 5-3a, white oak, clear wood at 12 % MC (along the grain)"
+  },
+  "walnut": {
+   "name": "Black walnut",
+   "movement_tangential": 0.00274,
+   "movement_radial": 0.0019,
+   "design_mc_swing": 5,
+   "density_lb_ft3": 38,
+   "carving": "best carving wood we use",
+   "E_gpa": 11.6,
+   "MOR_mpa": 101,
+   "strength_source": "USDA Wood Handbook Table 5-3a, black walnut, clear wood at 12 % MC (along the grain)"
+  },
+  "maple": {
+   "name": "Hard maple",
+   "movement_tangential": 0.00353,
+   "movement_radial": 0.00165,
+   "design_mc_swing": 5,
+   "density_lb_ft3": 44,
+   "carving": "hard, burns at low feed",
+   "E_gpa": 12.6,
+   "MOR_mpa": 109,
+   "strength_source": "USDA Wood Handbook Table 5-3a, sugar maple, clear wood at 12 % MC (along the grain)"
+  },
+  "cherry": {
+   "name": "Black cherry",
+   "movement_tangential": 0.00248,
+   "movement_radial": 0.00126,
+   "design_mc_swing": 5,
+   "density_lb_ft3": 35,
+   "carving": "burns at low feed",
+   "E_gpa": 10.3,
+   "MOR_mpa": 85,
+   "strength_source": "USDA Wood Handbook Table 5-3a, black cherry, clear wood at 12 % MC (along the grain)"
+  }
+ },
+ "stock": {
+  "4/4": 0.8125,
+  "5/4": 1.0,
+  "6/4": 1.25,
+  "8/4": 1.75,
+  "note": "planed thickness"
+ }
+}

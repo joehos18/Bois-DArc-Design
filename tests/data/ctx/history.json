@@ -1,0 +1,173 @@
+[
+ {
+  "time": "2026-10-17 07:03:15",
+  "caller": "Rowan",
+  "command": "lock",
+  "params": {
+   "note": "created"
+  },
+  "before": null,
+  "after": null
+ },
+ {
+  "time": "2026-10-17 07:03:15",
+  "caller": "Rowan",
+  "command": "create",
+  "params": {
+   "name": "Pine Welsh Dresser - door (Cozy CAD M1)"
+  },
+  "before": null,
+  "after": {
+   "recipe": "20708cfdd25827ba"
+  }
+ },
+ {
+  "time": "2026-10-17 07:03:20",
+  "caller": "Rowan",
+  "command": "save_fcstd",
+  "params": {
+   "args": []
+  },
+  "before": {
+   "recipe": "20708cfdd25827ba"
+  },
+  "after": {
+   "recipe": "20708cfdd25827ba"
+  }
+ },
+ {
+  "time": "2026-10-17 07:08:53",
+  "caller": "Rowan",
+  "command": "save_fcstd",
+  "params": {
+   "args": []
+  },
+  "before": {
+   "recipe": "20708cfdd25827ba"
+  },
+  "after": {
+   "recipe": "20708cfdd25827ba"
+  }
+ },
+ {
+  "time": "2026-10-17 07:25:30",
+  "caller": "Rowan",
+  "command": "save_fcstd",
+  "params": {
+   "args": []
+  },
+  "before": {
+   "recipe": "20708cfdd25827ba"
+  },
+  "after": {
+   "recipe": "20708cfdd25827ba"
+  }
+ },
+ {
+  "time": "2026-10-17 07:25:30",
+  "caller": "Rowan",
+  "command": "run_door_cam",
+  "params": {
+   "args": [],
+   "date": "10-17-2026"
+  },
+  "before": {
+   "recipe": "20708cfdd25827ba"
+  },
+  "after": {
+   "recipe": "20708cfdd25827ba"
+  }
+ },
+ {
+  "time": "2026-10-17 07:29:56",
+  "caller": "Rowan",
+  "command": "publish_run",
+  "params": {
+   "args": [
+    "20261017-072530",
+    "/path/to/shop-drive\\River\\Fusion 360 Post\\Cozy CAD Door Test\\NC"
+   ]
+  },
+  "before": {
+   "recipe": "20708cfdd25827ba"
+  },
+  "after": {
+   "recipe": "20708cfdd25827ba"
+  }
+ },
+ {
+  "time": "2026-10-17 07:29:56",
+  "caller": "Rowan",
+  "command": "unlock",
+  "params": {},
+  "before": null,
+  "after": null
+ },
+ {
+  "time": "2026-10-17 07:47:44",
+  "caller": "Rowan",
+  "command": "lock",
+  "params": {
+   "note": "paperwork"
+  },
+  "before": null,
+  "after": null
+ },
+ {
+  "time": "2026-10-17 07:47:45",
+  "caller": "Rowan",
+  "command": "publish_run",
+  "params": {
+   "args": [
+    "20261017-072530",
+    "/path/to/shop-drive\\River\\Fusion 360 Post\\Cozy CAD Door Test\\NC"
+   ]
+  },
+  "before": {
+   "recipe": "20708cfdd25827ba"
+  },
+  "after": {
+   "recipe": "20708cfdd25827ba"
+  }
+ },
+ {
+  "time": "2026-10-17 07:47:45",
+  "caller": "Rowan",
+  "command": "unlock",
+  "params": {},
+  "before": null,
+  "after": null
+ },
+ {
+  "time": "2026-10-17 07:55:48",
+  "caller": "Rowan",
+  "command": "lock",
+  "params": {
+   "note": "save model with layout sketches"
+  },
+  "before": null,
+  "after": null
+ },
+ {
+  "time": "2026-10-17 07:55:53",
+  "caller": "Rowan",
+  "command": "save_fcstd",
+  "params": {
+   "args": []
+  },
+  "before": {
+   "recipe": "20708cfdd25827ba"
+  },
+  "after": {
+   "recipe": "20708cfdd25827ba"
+  }
+ },
+ {
+  "time": "2026-10-17 07:55:53",
+  "caller": "Rowan",
+  "command": "unlock",
+  "params": {},
+  "before": null,
+  "after": null
+ }
+]

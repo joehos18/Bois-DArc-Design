@@ -1,0 +1,4 @@
+{"name": "rotary", "version": "1.0", "author": "Rowan", "api": "1",
+ "adds": ["cam_strategy"], "menu": "CAM", "label": "Rotary legs (Revolution, chuck LEFT)",
+ "description": "Cabriole leg on the Onefinity Revolution: drop-cutter along X at fixed A, A steps at the pass ends (G93), its own gouge check. T1B leg_rotary_cam, copied into Cozy CAD with its STL snapshot.",
+ "entry": "plugin:run", "permissions": ["read_model", "write_files"], "time_limit_s": 3600}

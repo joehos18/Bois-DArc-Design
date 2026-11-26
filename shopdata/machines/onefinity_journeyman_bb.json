@@ -1,0 +1,64 @@
+{
+  "id": "onefinity_journeyman_bb",
+  "short": "OF-Journeyman",
+  "name": "Onefinity Journeyman PRO (48 x 32-1/4, Buildbotics)",
+  "version": 1,
+  "units": "in",
+  "controller": "Buildbotics / Onefinity BB Controller (inch)",
+  "post": "buildbotics_in",
+  "extension": ".ngc",
+  "cutting_area": {
+    "x": 48.0,
+    "y": 32.25,
+    "z": 6.0,
+    "note": "Onefinity Journeyman 48 x 32-1/4 in"
+  },
+  "spindle": {
+    "kw": 2.2,
+    "max_rpm": 24000,
+    "program_dwell": "G4 P2.0 (seconds)"
+  },
+  "words": {
+    "supported_g": [
+      "G0",
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "G17",
+      "G18",
+      "G19",
+      "G20",
+      "G21",
+      "G53",
+      "G54",
+      "G55",
+      "G56",
+      "G57",
+      "G58",
+      "G59",
+      "G90",
+      "G91",
+      "G94"
+    ],
+    "supported_m": [
+      "M0",
+      "M1",
+      "M3",
+      "M5",
+      "M6",
+      "M7",
+      "M8",
+      "M9",
+      "M30"
+    ],
+    "work_offsets": [
+      "G54",
+      "G55",
+      "G56",
+      "G57",
+      "G58",
+      "G59"
+    ]
+  }
+}

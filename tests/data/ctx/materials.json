@@ -1,0 +1,67 @@
+{
+ "pine": {
+  "name": "Eastern white pine",
+  "movement_tangential": 0.0022,
+  "movement_radial": 0.0012,
+  "design_mc_swing": 5,
+  "density_lb_ft3": 25,
+  "carving": "soft; crisp detail needs the R1/32 rest pass; fuzzes on downhill passes - zig-zag both ways",
+  "default": true
+ },
+ "syp": {
+  "name": "Southern yellow pine",
+  "movement_tangential": 0.00263,
+  "movement_radial": 0.00166,
+  "design_mc_swing": 5,
+  "density_lb_ft3": 36,
+  "carving": "hard latewood bands - lighter detail passes"
+ },
+ "poplar": {
+  "name": "Yellow poplar",
+  "movement_tangential": 0.00289,
+  "movement_radial": 0.00158,
+  "design_mc_swing": 5,
+  "density_lb_ft3": 29,
+  "carving": "paint grade"
+ },
+ "red_oak": {
+  "name": "Red oak",
+  "movement_tangential": 0.00369,
+  "movement_radial": 0.00158,
+  "design_mc_swing": 5,
+  "density_lb_ft3": 44,
+  "carving": "open grain"
+ },
+ "white_oak": {
+  "name": "White oak",
+  "movement_tangential": 0.00365,
+  "movement_radial": 0.0018,
+  "design_mc_swing": 5,
+  "density_lb_ft3": 47,
+  "carving": "open grain"
+ },
+ "walnut": {
+  "name": "Black walnut",
+  "movement_tangential": 0.00274,
+  "movement_radial": 0.0019,
+  "design_mc_swing": 5,
+  "density_lb_ft3": 38,
+  "carving": "best carving wood we use"
+ },
+ "maple": {
+  "name": "Hard maple",
+  "movement_tangential": 0.00353,
+  "movement_radial": 0.00165,
+  "design_mc_swing": 5,
+  "density_lb_ft3": 44,
+  "carving": "hard, burns at low feed"
+ },
+ "cherry": {
+  "name": "Black cherry",
+  "movement_tangential": 0.00248,
+  "movement_radial": 0.00126,
+  "design_mc_swing": 5,
+  "density_lb_ft3": 35,
+  "carving": "burns at low feed"
+ }
+}

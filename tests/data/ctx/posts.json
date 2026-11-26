@@ -1,0 +1,13 @@
+{
+ "masso_g3_ocs": {
+  "name": "Masso G3 (Our Cozy Shop)",
+  "machine": "onefinity_elite_foreman_masso_g3",
+  "rules": [
+   "plain names MM-DD-YYYY What.nc",
+   "G4 P = ms",
+   "G93 rotary steps",
+   "one comment sanitizer",
+   "Masso word check"
+  ]
+ }
+}

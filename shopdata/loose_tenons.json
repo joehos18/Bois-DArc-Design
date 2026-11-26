@@ -1,0 +1,26 @@
+{
+ "note": "Loose tenons on the shelf (qty) and every design's planned use. A use comes off the shelf when one of the design's jobs is published. Prices: Joe's (blank = not set).",
+ "stock": [
+  {
+   "id": "festool_5x19x30",
+   "size": "5x19x30",
+   "maker": "Festool",
+   "part_no": "Festool 5x30 beech (part no: Joe to confirm)",
+   "species": "beech",
+   "qty": 600,
+   "price": null,
+   "note": "2 packs x 300 (shop-tool-assets) - Joe to confirm the count and the price"
+  },
+  {
+   "id": "taytools_8x22x50",
+   "size": "8x22x50",
+   "maker": "Taytools",
+   "part_no": "Taytools 8x50x22",
+   "species": "beech",
+   "qty": 120,
+   "price": null,
+   "note": "sold as 8x50x22 (= 8 thick x 22 wide x 50 long) - Joe to confirm the price"
+  }
+ ],
+ "uses": []
+}

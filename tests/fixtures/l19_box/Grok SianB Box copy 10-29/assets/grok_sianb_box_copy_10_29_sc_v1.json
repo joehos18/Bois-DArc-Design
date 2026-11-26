@@ -1,0 +1,635 @@
+{
+  "format": "solidcraft/40",
+  "format_pending": [
+    "native-cam-review-jobs",
+    "parametric-mortise-tenon"
+  ],
+  "name": "SianB Box CAM 10-29",
+  "units": "in",
+  "metadata": {
+    "com.ourcozyshop.cozy": {
+      "components": {
+        "Back": {
+          "grain": "x",
+          "role": "back",
+          "setup": "flat"
+        },
+        "Bottom": {
+          "grain": "x",
+          "role": "bottom",
+          "setup": "flat"
+        },
+        "Front": {
+          "grain": "x",
+          "role": "front",
+          "setup": "flat"
+        },
+        "Side_L": {
+          "grain": "y",
+          "role": "side",
+          "setup": "flat"
+        },
+        "Side_R": {
+          "grain": "y",
+          "role": "side",
+          "setup": "flat"
+        }
+      },
+      "order": [
+        "Front",
+        "Back",
+        "Side_L",
+        "Side_R",
+        "Bottom"
+      ],
+      "schema": 1
+    },
+    "com.ourcozyshop.manufacture": {
+      "doc": "Grok SianB Box copy 10-29 - saved"
+    }
+  },
+  "params": [],
+  "features": [
+    {
+      "id": 1,
+      "name": "Box1",
+      "suppressed": false,
+      "body_names": [
+        "Front"
+      ],
+      "param_names": [
+        "d1",
+        "d2",
+        "d3"
+      ],
+      "type": "box",
+      "corner": [
+        "0 mm",
+        "0 mm",
+        "0 mm"
+      ],
+      "length": "304.8 mm",
+      "width": "19.05 mm",
+      "height": "101.6 mm",
+      "operation": "new_body"
+    },
+    {
+      "id": 2,
+      "name": "Box2",
+      "suppressed": false,
+      "body_names": [
+        "Back"
+      ],
+      "param_names": [
+        "d4",
+        "d5",
+        "d6"
+      ],
+      "type": "box",
+      "corner": [
+        "0 mm",
+        "184.15 mm",
+        "0 mm"
+      ],
+      "length": "304.8 mm",
+      "width": "19.05 mm",
+      "height": "101.6 mm",
+      "operation": "new_body"
+    },
+    {
+      "id": 3,
+      "name": "Box3",
+      "suppressed": false,
+      "body_names": [
+        "Side_L"
+      ],
+      "param_names": [
+        "d7",
+        "d8",
+        "d9"
+      ],
+      "type": "box",
+      "corner": [
+        "0 mm",
+        "9.525 mm",
+        "0 mm"
+      ],
+      "length": "19.05 mm",
+      "width": "184.15 mm",
+      "height": "101.6 mm",
+      "operation": "new_body"
+    },
+    {
+      "id": 4,
+      "name": "Box4",
+      "suppressed": false,
+      "body_names": [
+        "Side_R"
+      ],
+      "param_names": [
+        "d10",
+        "d11",
+        "d12"
+      ],
+      "type": "box",
+      "corner": [
+        "285.75 mm",
+        "9.525 mm",
+        "0 mm"
+      ],
+      "length": "19.05 mm",
+      "width": "184.15 mm",
+      "height": "101.6 mm",
+      "operation": "new_body"
+    },
+    {
+      "id": 5,
+      "name": "Box5",
+      "suppressed": false,
+      "body_names": [
+        "Bottom"
+      ],
+      "param_names": [
+        "d13",
+        "d14",
+        "d15"
+      ],
+      "type": "box",
+      "corner": [
+        "14.2875 mm",
+        "14.2875 mm",
+        "6.35 mm"
+      ],
+      "length": "276.225 mm",
+      "width": "174.625 mm",
+      "height": "6.35 mm",
+      "operation": "new_body"
+    },
+    {
+      "id": 6,
+      "name": "Combine1",
+      "suppressed": false,
+      "type": "combine",
+      "target": "Front",
+      "tools": [
+        "Side_L",
+        "Side_R"
+      ],
+      "operation": "cut",
+      "keep_tools": true
+    },
+    {
+      "id": 7,
+      "name": "Combine2",
+      "suppressed": false,
+      "type": "combine",
+      "target": "Back",
+      "tools": [
+        "Side_L",
+        "Side_R"
+      ],
+      "operation": "cut",
+      "keep_tools": true
+    },
+    {
+      "id": 8,
+      "name": "Combine3",
+      "suppressed": false,
+      "type": "combine",
+      "target": "Front",
+      "tools": [
+        "Bottom"
+      ],
+      "operation": "cut",
+      "keep_tools": true
+    },
+    {
+      "id": 9,
+      "name": "Combine4",
+      "suppressed": false,
+      "type": "combine",
+      "target": "Back",
+      "tools": [
+        "Bottom"
+      ],
+      "operation": "cut",
+      "keep_tools": true
+    },
+    {
+      "id": 10,
+      "name": "Combine5",
+      "suppressed": false,
+      "type": "combine",
+      "target": "Side_L",
+      "tools": [
+        "Bottom"
+      ],
+      "operation": "cut",
+      "keep_tools": true
+    },
+    {
+      "id": 11,
+      "name": "Combine6",
+      "suppressed": false,
+      "type": "combine",
+      "target": "Side_R",
+      "tools": [
+        "Bottom"
+      ],
+      "operation": "cut",
+      "keep_tools": true
+    },
+    {
+      "id": 22,
+      "name": "BodyTransfer1",
+      "suppressed": false,
+      "component": 12,
+      "type": "body_transfer",
+      "bodies": [
+        "Front"
+      ],
+      "from": 0,
+      "to": 12,
+      "transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": 23,
+      "name": "BodyTransfer2",
+      "suppressed": false,
+      "component": 14,
+      "type": "body_transfer",
+      "bodies": [
+        "Back"
+      ],
+      "from": 0,
+      "to": 14,
+      "transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": 24,
+      "name": "BodyTransfer3",
+      "suppressed": false,
+      "component": 16,
+      "type": "body_transfer",
+      "bodies": [
+        "Side_L"
+      ],
+      "from": 0,
+      "to": 16,
+      "transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": 25,
+      "name": "BodyTransfer4",
+      "suppressed": false,
+      "component": 18,
+      "type": "body_transfer",
+      "bodies": [
+        "Side_R"
+      ],
+      "from": 0,
+      "to": 18,
+      "transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": 26,
+      "name": "BodyTransfer5",
+      "suppressed": false,
+      "component": 20,
+      "type": "body_transfer",
+      "bodies": [
+        "Bottom"
+      ],
+      "from": 0,
+      "to": 20,
+      "transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "next_id": 27,
+  "components": [
+    {
+      "id": 12,
+      "identification_color_index": 0,
+      "name": "Front",
+      "parent": 0
+    },
+    {
+      "id": 14,
+      "identification_color_index": 1,
+      "name": "Back",
+      "parent": 0
+    },
+    {
+      "id": 16,
+      "identification_color_index": 2,
+      "name": "Side_L",
+      "parent": 0
+    },
+    {
+      "id": 18,
+      "identification_color_index": 3,
+      "name": "Side_R",
+      "parent": 0
+    },
+    {
+      "id": 20,
+      "identification_color_index": 4,
+      "name": "Bottom",
+      "parent": 0
+    }
+  ],
+  "next_component_color_index": 5,
+  "occurrences": [
+    {
+      "id": 13,
+      "component": 12,
+      "parent": 0,
+      "name": "Front:1",
+      "transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "grounded": true
+    },
+    {
+      "id": 15,
+      "component": 14,
+      "parent": 0,
+      "name": "Back:1",
+      "transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 17,
+      "component": 16,
+      "parent": 0,
+      "name": "Side_L:1",
+      "transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 19,
+      "component": 18,
+      "parent": 0,
+      "name": "Side_R:1",
+      "transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "grounded": false
+    },
+    {
+      "id": 21,
+      "component": 20,
+      "parent": 0,
+      "name": "Bottom:1",
+      "transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "grounded": false
+    }
+  ],
+  "default_material": "Eastern White Pine"
+}

@@ -1,0 +1,4 @@
+{"name": "relief_nc", "version": "1.0", "author": "Rowan", "api": "1",
+ "adds": ["cam_strategy"], "menu": "CAM", "label": "Relief CAM",
+ "description": "Carved / moulded boards from a heightfield: rough (zig-zag both ways), 1/4 ball finish, 1/8 + 1/16 tapered-ball rest passes, cut-out with tabs. The shop's relief_nc (designs/grain), copied into Cozy CAD.",
+ "entry": "plugin:run", "permissions": ["read_model", "write_files"], "time_limit_s": 3600}

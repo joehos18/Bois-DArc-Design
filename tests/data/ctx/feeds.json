@@ -1,0 +1,90 @@
+{
+ "T1|pine|relief_rough": {
+  "feed": 300,
+  "plunge": 40,
+  "depth_per_pass": 0.125,
+  "stepover": 0.35,
+  "rpm": 15000,
+  "source": "shop-default"
+ },
+ "T2|pine|relief_rough": {
+  "feed": 250,
+  "plunge": 30,
+  "depth_per_pass": 0.125,
+  "stepover": 0.17,
+  "rpm": 18000,
+  "source": "shop-default"
+ },
+ "T7|pine|relief_finish": {
+  "feed": 300,
+  "plunge": 40,
+  "depth_per_pass": null,
+  "stepover": 0.05,
+  "rpm": 18000,
+  "source": "shop-default"
+ },
+ "T8|pine|relief_detail": {
+  "feed": 250,
+  "plunge": 25,
+  "depth_per_pass": null,
+  "stepover": 0.025,
+  "rpm": 18000,
+  "source": "shop-default"
+ },
+ "T9|pine|relief_fine_detail": {
+  "feed": 150,
+  "plunge": 15,
+  "depth_per_pass": null,
+  "stepover": 0.015,
+  "rpm": 18000,
+  "source": "shop-default"
+ },
+ "T5|pine|cutout": {
+  "feed": 100,
+  "plunge": 20,
+  "depth_per_pass": 0.17,
+  "stepover": null,
+  "rpm": 18000,
+  "source": "shop-default"
+ },
+ "T1|pine|pocket": {
+  "feed": 100,
+  "plunge": 15,
+  "depth_per_pass": 0.125,
+  "stepover": null,
+  "rpm": 15000,
+  "source": "shop-default"
+ },
+ "T2|pine|pocket": {
+  "feed": 100,
+  "plunge": 15,
+  "depth_per_pass": 0.125,
+  "stepover": null,
+  "rpm": 18000,
+  "source": "shop-default"
+ },
+ "T1|pine|profile": {
+  "feed": 90,
+  "plunge": 20,
+  "depth_per_pass": 0.17,
+  "stepover": null,
+  "rpm": 15000,
+  "source": "shop-default"
+ },
+ "T1|pine|tenon": {
+  "feed": 70,
+  "plunge": 15,
+  "depth_per_pass": 0.25,
+  "stepover": null,
+  "rpm": 15000,
+  "source": "shop-default"
+ },
+ "T1|pine|tenon_finish": {
+  "feed": 60,
+  "plunge": 15,
+  "depth_per_pass": 0.25,
+  "stepover": null,
+  "rpm": 15000,
+  "source": "shop-default"
+ }
+}

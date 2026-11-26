@@ -1,0 +1,393 @@
+{
+ "version": "1.0",
+ "commands": {
+  "api": {
+   "kind": "read",
+   "args": [],
+   "job": false,
+   "help": "this API: version + every command with read/write, arguments and help (the server publishes it on connect)",
+   "button": null,
+   "panel": null
+  },
+  "health": {
+   "kind": "read",
+   "args": [],
+   "job": false,
+   "help": "proves the engine can COMPUTE (FreeCAD boolean + numpy), not just answer",
+   "button": "Engine Health",
+   "panel": "Cozy_Health"
+  },
+  "documents": {
+   "kind": "read",
+   "args": [],
+   "job": false,
+   "help": "every document with its owner (lock) and latest version",
+   "button": null,
+   "panel": null
+  },
+  "lock_info": {
+   "kind": "read",
+   "args": [
+    "doc"
+   ],
+   "job": false,
+   "help": "who holds the document, since when",
+   "button": null,
+   "panel": null
+  },
+  "history": {
+   "kind": "read",
+   "args": [
+    "doc",
+    "last"
+   ],
+   "job": false,
+   "help": "the change log (who changed what)",
+   "button": null,
+   "panel": null
+  },
+  "versions": {
+   "kind": "read",
+   "args": [
+    "doc"
+   ],
+   "job": false,
+   "help": "saved versions (content-hashed)",
+   "button": null,
+   "panel": null
+  },
+  "parameters": {
+   "kind": "read",
+   "args": [
+    "doc"
+   ],
+   "job": false,
+   "help": "the parameter sheet: name -> value",
+   "button": "Parameters",
+   "panel": "Cozy_Parameters"
+  },
+  "tree": {
+   "kind": "read",
+   "args": [
+    "doc"
+   ],
+   "job": false,
+   "help": "the whole component tree: local + world boxes, volumes, body counts, links, mirrors (LEFT), shop data, joints",
+   "button": "Component Tree",
+   "panel": "Cozy_Tree"
+  },
+  "parts": {
+   "kind": "read",
+   "args": [
+    "doc"
+   ],
+   "job": false,
+   "help": "flat list of every wood part occurrence (path, component, side, world box, volume)",
+   "button": "Component Tree",
+   "panel": "Cozy_Tree"
+  },
+  "cut_list": {
+   "kind": "read",
+   "args": [
+    "doc"
+   ],
+   "job": false,
+   "help": "cut list from the components (qty counted from the instances)",
+   "button": "Cut List",
+   "panel": "Cozy_CutList"
+  },
+  "machines": {
+   "kind": "read",
+   "args": [],
+   "job": false,
+   "help": "machine profiles",
+   "button": null,
+   "panel": null
+  },
+  "tools": {
+   "kind": "read",
+   "args": [
+    "cnc_only"
+   ],
+   "job": false,
+   "help": "the tool library (numbers owned by the library)",
+   "button": null,
+   "panel": null
+  },
+  "feed": {
+   "kind": "read",
+   "args": [
+    "tool",
+    "material",
+    "op"
+   ],
+   "job": false,
+   "help": "the feeds an operation will use (Joe's always win)",
+   "button": null,
+   "panel": null
+  },
+  "part_types": {
+   "kind": "read",
+   "args": [],
+   "job": false,
+   "help": "parametric part types and their parameters",
+   "button": null,
+   "panel": null
+  },
+  "job_status": {
+   "kind": "read",
+   "args": [
+    "job_id",
+    "log"
+   ],
+   "job": false,
+   "help": "a job's status, progress, step, result (and log)",
+   "button": "Door CAM",
+   "panel": "Cozy_DoorCAM"
+  },
+  "job_list": {
+   "kind": "read",
+   "args": [],
+   "job": false,
+   "help": "every job this engine has run",
+   "button": null,
+   "panel": null
+  },
+  "plugins": {
+   "kind": "read",
+   "args": [],
+   "job": false,
+   "help": "installed plugins (manifest, enabled, API warnings)",
+   "button": "Plugins",
+   "panel": "Cozy_Plugins"
+  },
+  "lock": {
+   "kind": "lock",
+   "args": [
+    "doc",
+    "note"
+   ],
+   "job": false,
+   "help": "take the document (fails with 'locked by X since HH:MM' when someone else has it)",
+   "button": "Parameters",
+   "panel": "Cozy_Parameters"
+  },
+  "unlock": {
+   "kind": "lock",
+   "args": [
+    "doc"
+   ],
+   "job": false,
+   "help": "",
+   "button": "Parameters",
+   "panel": "Cozy_Parameters"
+  },
+  "break_lock": {
+   "kind": "lock",
+   "args": [
+    "doc",
+    "reason"
+   ],
+   "job": false,
+   "help": "",
+   "button": null,
+   "panel": null
+  },
+  "create": {
+   "kind": "write",
+   "args": [
+    "doc",
+    "recipe"
+   ],
+   "job": false,
+   "help": "new document from a recipe; the caller becomes its owner (locked). Idempotent: the same recipe twice = one document.",
+   "button": "New Door",
+   "panel": "Cozy_NewDoor"
+  },
+  "set_parameter": {
+   "kind": "write",
+   "args": [
+    "doc",
+    "name",
+    "value"
+   ],
+   "job": false,
+   "help": "change one parameter; the model is rebuilt and PROVES it moved (a parameter that changes nothing is an orphan - refused)",
+   "button": "Parameters",
+   "panel": "Cozy_Parameters"
+  },
+  "make_independent": {
+   "kind": "write",
+   "args": [
+    "doc",
+    "use_path"
+   ],
+   "job": false,
+   "help": "break the link of one use (path parent/.../name): it gets its own copy of the definition, other copies stay linked",
+   "button": null,
+   "panel": null
+  },
+  "restore_version": {
+   "kind": "write",
+   "args": [
+    "doc",
+    "version"
+   ],
+   "job": false,
+   "help": "undo by version: the saved recipe of that version becomes the current one (a NEW version - history is kept)",
+   "button": null,
+   "panel": null
+  },
+  "save_fcstd": {
+   "kind": "write",
+   "args": [
+    "doc"
+   ],
+   "job": false,
+   "help": "write <doc>.FCStd (the model Joe opens in FreeCAD) from the current recipe",
+   "button": "New Door",
+   "panel": "Cozy_NewDoor"
+  },
+  "cam_runs": {
+   "kind": "read",
+   "args": [
+    "doc"
+   ],
+   "job": false,
+   "help": "CAM runs of a document: folder, all_pass, programs",
+   "button": null,
+   "panel": null
+  },
+  "run_door_cam": {
+   "kind": "write",
+   "args": [
+    "doc",
+    "date",
+    "relief_map"
+   ],
+   "job": false,
+   "help": "JOB: CAM for the door from the FreeCAD model (joinery + relief plugins, CozyCheck); returns the job id at once",
+   "button": "Door CAM",
+   "panel": "Cozy_DoorCAM"
+  },
+  "publish_run": {
+   "kind": "write",
+   "args": [
+    "doc",
+    "run",
+    "dest_nc"
+   ],
+   "job": false,
+   "help": "copy a PASSED CAM run to dest_nc (River) with a hash check + READ FIRST + CUT LIST; never the REMOVABLE_USB_DRIVE / a stick",
+   "button": null,
+   "panel": null
+  },
+  "library": {
+   "kind": "read",
+   "args": [
+    "kind"
+   ],
+   "job": false,
+   "help": "a shop library: machines | tools | feeds | materials | posts",
+   "button": null,
+   "panel": null
+  },
+  "notes": {
+   "kind": "read",
+   "args": [
+    "doc"
+   ],
+   "job": false,
+   "help": "notes left on a document or a part (phone page, toolbar, Esme)",
+   "button": null,
+   "panel": null
+  },
+  "set_feed": {
+   "kind": "shop",
+   "args": [
+    "tool",
+    "material",
+    "op",
+    "feed",
+    "plunge",
+    "depth_per_pass",
+    "stepover",
+    "rpm"
+   ],
+   "job": false,
+   "help": "change a feed. Joe's own edits are marked \"joe\" and nothing else can overwrite them",
+   "button": null,
+   "panel": null
+  },
+  "set_tool": {
+   "kind": "shop",
+   "args": [
+    "number",
+    "fields"
+   ],
+   "job": false,
+   "help": "Joe's measured numbers for a bit (flute_in, dia_in, oal_in, note ...) - kept across catalog re-imports",
+   "button": null,
+   "panel": null
+  },
+  "set_plugin_enabled": {
+   "kind": "shop",
+   "args": [
+    "name",
+    "enabled"
+   ],
+   "job": false,
+   "help": "enable / disable a plugin (Plugins screen)",
+   "button": null,
+   "panel": null
+  },
+  "install_plugin": {
+   "kind": "shop",
+   "args": [
+    "source"
+   ],
+   "job": false,
+   "help": "install a plugin from a folder or a .zip (validated first; a broken or Masso-asking plugin is refused)",
+   "button": null,
+   "panel": null
+  },
+  "add_note": {
+   "kind": "note",
+   "args": [
+    "doc",
+    "text",
+    "part"
+   ],
+   "job": false,
+   "help": "leave a note on a document or one part (no lock needed: a note changes nothing in the model)",
+   "button": null,
+   "panel": null
+  },
+  "cancel": {
+   "kind": "job",
+   "args": [
+    "job_id"
+   ],
+   "job": false,
+   "help": "",
+   "button": "Door CAM",
+   "panel": "Cozy_DoorCAM"
+  },
+  "wait": {
+   "kind": "job",
+   "args": [
+    "job_id",
+    "timeout"
+   ],
+   "job": false,
+   "help": "",
+   "button": null,
+   "panel": null
+  }
+ },
+ "never": [
+  "send to the Masso",
+  "write to the REMOVABLE_USB_DRIVE",
+  "start the machine"
+ ]
+}

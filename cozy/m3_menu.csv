@@ -1,0 +1,85 @@
+app,menu,item,cozy_command,status,note
+VCarve,File,Import Vectors (DXF / SVG / PDF / AI),vector_import,built,copies the file into the job with its sha256; layers kept
+VCarve,File,Import (any file),import_file,built,detects the type; sizes in inches; closed formats named with their app's export route
+VCarve,File,Job Setup (single sided),vector_new,built,blank w x h x t + where it sits (2 in off both fences); G54 = fence corner
+VCarve,File,Job Sheet / Setup Sheet,vector_publish,built,READ FIRST + CUT LIST + simulated wood picture
+VCarve,Create Vectors,Text,vector_add_text,built,any TrueType / OpenType font on the machine; cap height in inches
+VCarve,Create Vectors,Single Line Text,vector_add_text (single_line=true),built,centre line of the letters (medial axis)
+VCarve,Create Vectors,Rectangle,vector_add_shape (rect),built,corner radius
+VCarve,Create Vectors,Circle,vector_add_shape (circle),built,
+VCarve,Create Vectors,Polyline / any outline,vector_add_shape (vectors),built,
+VCarve,Create Vectors,Ellipse / Polygon / Star,vector_add_shape (vectors),partial,give the points; no dedicated generator yet
+VCarve,Edit,Delete,vector_remove,built,an object (when no op uses it) or an op
+VCarve,Toolpaths,Profile,vector_add_op (profile),built,inside / outside / on; climb; tabs; ramp; passes
+VCarve,Toolpaths,Pocket,vector_add_op (pocket),built,offset or zig-zag raster (both directions)
+VCarve,Toolpaths,Drilling,vector_add_op (drill),built,pecks; circles the size of the bit
+VCarve,Toolpaths,V-Carving / Engraving,vector_add_op (vcarve),built,true medial axis; flat bottoms cleared by a flat bit; no Fusion V-carve exists to compare (cam_accuracy.md) - checked against the exact design surface
+VCarve,Toolpaths,Quick Engrave / Engrave on vector,vector_add_op (engrave),built,
+VCarve,Toolpaths,Inlay,vector_add_op (inlay half=female|male),built,female pocket + mirrored male plug with glue gap; inside T25's known cone
+VCarve,Toolpaths,Prism Carving,vector_add_op (prism),built,full V to the centre; rings step down
+VCarve,Toolpaths,Fluting,vector_add_op (fluting),built,ball or V; ramps in and out at both ends
+VCarve,Toolpaths,Texture,vector_add_op (texture),built,random strokes from a seed (repeatable)
+VCarve,Toolpaths,Moulding,vector_add_op (moulding),built,profile swept along a rail; ball drop-cutter
+VCarve,Toolpaths,Toolpath Templates,vector_template_save / vector_templates / vector_template_apply,built,ops + Joe's choices; re-applied by object mapping
+VCarve,Toolpaths,Edit toolpath settings,vector_set,built,Joe's choice wins and is remembered; turns the light yellow
+VCarve,Toolpaths,Recalculate / Calculate all,vector_generate,built,one piece at a time; own audit + CozyCheck
+VCarve,Toolpaths,Preview Toolpaths,vector_preview,built,picture of the job with every toolpath; CozyCheck simulated wood per program
+VCarve,Toolpaths,Toolpath list (status),vector_tree,built,bit / settings / Why per choice / light
+VCarve,Toolpaths,Save Toolpath (post),vector_publish,built,all green only; River folder; never the REMOVABLE_USB_DRIVE
+VCarve,Toolpaths,Tool Database,vector_bits,built,proven geometry + where it came from; T1-T100 only (Masso)
+VCarve,Toolpaths,Nesting,nest_new / nest_parts_from / nest_boards / nest_run / nest_result,built,true shape; grain lock; dog holes; VacuDog lanes; real boards with defects
+VCarve,Toolpaths,Tiling,tile_plan / tile_relief,built,slide = whole 4 in pitches; pinned registration on dog holes; blended relief seams
+VCarve,Toolpaths,Job time,quote,built,hours + 18-hour shop days
+Carveco,Relief,Shape Editor (dome / round / angle / flat / plane),relief_from_vectors,built,
+Carveco,Relief,Combine (add / subtract / merge high / merge low),relief_combine,built,
+Carveco,Relief,Bitmap to Relief,relief_from_picture,built,
+Carveco,Relief,Extrude / Spin / Two-rail Sweep / Weave,relief_tool,built,heightmap files
+Carveco,Relief,Tile relief,tile_relief,built,
+Carveco,File,Export STL / 3MF,export_mesh,built,K1 Max
+Carveco,Toolpaths,Raster finishing angle / Boundary finishing,vector_add_op (relief),built - NOT RELEASED,cam_accuracy.md 10-18: Chip face 93.9 % within 0.002 of Fusion (max 0.007); no gouge; stays off the menus until a row passes
+Cozy,Fixtures,Rail jaws / VacuDog pad / dog stop,fixture_out,built,STL + 3MF + DXF (files only)
+Cozy,Import,Our designs (layout.json / part list),recipe_import,built,
+Cozy,Import,STEP / IGES / BREP / FCStd (read only),step_read,built,through FreeCAD
+Cozy,CAM,Second CAM engine (OpenCAMLib),relief_from_stl / ocl_status (cozy/cam/ocl.py),built,opencamlib 2023.01.11 on all 3 machines (Joe 10-19); exact drop onto triangles: STL -> relief + a second opinion on our drop (ours never lower; 0.001 in conservative); our kernel stays the default
+VCarve,Toolpaths,Chamfer,vector_add_op (chamfer),built,V-bit on the outline; width = bevel
+VCarve,Toolpaths,Rest machining (pocket),vector_add_op (pocket rest_tool=N),built,smaller bit only where the big one could not reach
+VCarve,Edit,Dogbones / T-bones,vector_edit (dogbone | dogbone_out),built,round reliefs at the corners a round bit cannot reach
+VCarve,Edit,Offset / Weld / Trim / Fillet,vector_edit,built,
+VCarve,File,Two-sided job setup,vector_add_op (face=bottom),built,bottom ops in their own mirrored setup (flip left-right)
+VCarve,File,Rotary wrap job setup,-,not yet,M4 (rotary) - the Revolution 4th axis
+Carveco,Relief,Smooth / Fade / Tilt / Offset / Scale / Zero / Multiply,relief_tool,built,
+Carveco,Relief,Relief layers with blend,relief_tool (combine_layers),built,
+VCarve gadget,Chamfer,Chamfer with a flat bit,vector_add_op (chamfer + a flat tool),built,stepped down the bevel at any angle - no chamfer bit needed (own code)
+VCarve gadget,Dado Toolpath Creator,Dado from a rectangle,vector_add_op (dado),built,centre-line pass when the bit is the width (a radius short of each end) - else a pocket; 1/8 per pass at 100 IPM
+VCarve gadget,Circle Resize,Resize circles,vector_edit (resize_circles: dia new_dia tol),built,every circle of that size; others kept
+VCarve gadget,Square Around,Box around the selection,vector_edit (box_around: off_x off_y r),built,
+VCarve gadget,Radius All Corners,Inside / outside corner radii,vector_edit (radius: inside outside),built,each corner kind its own radius
+VCarve gadget,Gear Maker,Spur gear,vector_shape (gear: teeth diametral_pitch | module_mm pressure_deg bore),built,involute full-depth teeth
+VCarve gadget,Spiral,Spirals,vector_shape (spiral: archimedes logarithmic involute golden),built,
+VCarve gadget,Valance,Arched valance,vector_shape (valance: length height start arc_height),built,
+VCarve gadget,Fluter,Flute layout,vector_shape (flutes: count start stop) + the fluting op,built,
+VCarve gadget,Dogbone Filleter,Dogbones,vector_edit (dogbone | dogbone_out),built,(T-bone style next)
+VCarve gadget,Job Backup,Job backup,versioned saves + nightly Big Daddy backup,built,
+VCarve gadget,Box Creator,Box maker,box_make (w d h t joint finger|dovetail lid overlay|inset|none lid_t bottom_t material fingers dovetail_count dovetail_angle),built,solid wood only; walls + bottom floating in a groove (wood movement) + lid; fingers dogboned; dovetail pins END UP in the leaf; every job green (own audit + CozyCheck)
+VCarve gadget,Dovetail Creator,Dovetail joints,dovetail_joint (width tail_t pin_t kind through|half_blind count angle lap method flat|dovetail_bit ends),built,tails flat (sockets cleared through + dogboned; half-blind tips rounded) or END UP with T10 Amana 45804; pins END UP: the straight bit follows the true angle; glue line 0.004
+VCarve gadget,Halftoner,Halftone,vector_add_halftone (picture x y width max_radius angle spacing min_radius gamma invert tool),built,picture or relief -> holes on a screen at 45 deg; hole area follows darkness; V or ball; one plunge per dot inside the known cone
+VCarve gadget,Regular Grid Importer,Probe grid import + carve to the surface,probe_read (path mm ref out) / vector_surface (doc path),built,Masso/LinuxCNC X Y Z logs + bCNC .probe + x y z lines; bilinear surface; moves split 1/4 in and lifted; written program = the checked one + the surface point for point
+VCarve gadget,Turned Profile,Turned profile on the rotary,vector_add_op (turned: profile [[x r]] tool rough_tool allowance stepover),built,z-level rough (1/8 per level) + ball finish; passes along X at fixed A; A between passes in G93; CozyCheck M4 rotary sim vs the design
+VCarve gadget,Texture Toolbox,Texture change rate / alternate / rotate,vector_add_op (texture: change_rate change_rate_max min_depth cut_direction normal|alternate|random|alternate_until alternate_every rotate_every),built,old texture ops unchanged (options only when asked)
+Fusion add-in,GF Gear Generator / HelicalGearPlus,Spur / helical / herringbone gears,gear_make (teeth module_mm|diametral_pitch pressure_deg profile_shift root_fillet helix_deg herringbone face_width bore mate_teeth) / vector_pattern (gear),built,profile shift + root fillet + undercut warning + mesh check; STL/3MF for the K1 Max + DXF; the flat bed cuts spur gears
+Fusion add-in,Voronoi Sketch Generator,Voronoi pattern,vector_pattern (voronoi: w h n web margin seed relax),built,Lloyd-relaxed; webs exactly web wide; repeatable seed
+Fusion add-in,Honeycomb / hex grid,Honeycomb pattern,vector_pattern (honeycomb: w h cell web margin),built,
+Fusion add-in,Living hinge (kerf bending),Kerf / living hinge,vector_pattern (kerf: w h slot_len bridge row_gap slot_w),built,JIGS and PATTERNS only - furniture stays solid wood
+Fusion add-in,ParameterIO,Parameters to / from CSV,params_export / params_import (doc path),built,each changed row goes through set_parameter (orphans reported)
+Fusion add-in,ExportCutlist,Cut list CSV / JSON / HTML,cutlist_export (doc path fmt),built,grouped by T x W x L + species with board feet; a design or a box_make job
+Fusion add-in,SketchChecker / SketchRepair,Sketch checker,vector_check (doc) + preflight (sketch profiles closed),built,open outlines / gaps / self-crossing / duplicates / zero-length; design pre-flight lists open profiles (info)
+Fusion add-in,Fastener library / JoinerCAD hardware,Hardware library,hardware_list / vector_hardware (doc item x y angle),built,Joe's M10 insert standard (drill 16 x 20 + 1/32) + bolts + #8 screws + 35 mm cup hinge + butt hinge + pulls + shelf pins; drill or pocket; reach guard
+Fusion add-in,Image2Surface,STL / mesh to relief,relief_from_stl (stl width out res),built,OpenCAMLib exact drop (ray-cast fallback)
+Cozy,Vertical work area,Board END UP job (folding leaf),vector_new_vertical (doc w t reach runs face),built,G54 1 in left + in front of the end so every cut is + X + Y; Z0 = the end grain
+Cozy,CAM,Clear waste through,vector_add_op (clear),built,through raster pocket 1/8 per pass at 100 IPM (dovetail sockets / windows)
+Fusion App Store,Shaper Utilities / Save As SVG,COZY SVG + DXF export,export_svg (doc out fmt svg|dxf|both),built,a vector job or a design's flat parts (one file per blank); true inches; outside black / holes white / pockets grey with shaper:cutDepth; DXF layer per kind + depth
+Fusion App Store,Wood Working Wizard,Cozy Case (parametric carcass),case_make (doc w h d t back_t fixed_shelves adjustable_shelves pin_rows joinery dado|rabbet housing) - part type cozy_case,built,solid pine; top + bottom in rabbets; fixed shelves in dados; 5 mm pin rows (32 mm); solid back floats in rabbets (wood movement); set_parameter changes it; cut list + nesting take it on
+Fusion App Store,JoinerCAD / MapBoards Pro,Bodies -> flat panels with joinery + holes,flat_parts (doc) / flat_layout (doc name date x y),built,each part flat (grain along X - the busier face up); outline / windows / top + BOTTOM pockets / holes / edge work listed for the leaf; jobs per thickness + species; all green
+Fusion App Store,Nifty Dogbone / Dogbone,Dogbones on solids,dogbone_solid (path out bit_dia axis) + flat_layout joint pockets dogboned + dogbone.part_cuts,built,concave edges along the tool axis get a round relief reaching the corner; STEP / BREP in and out
+Fusion App Store,GF Gear Generator / FM Gears,Gear upgrades: rack / internal ring / meshing pair + backlash,vector_pattern (gear backlash | rack | internal | gear_pair apart),built,pair at the working centre distance (shifted gears spread) + mesh check; apart > 0 to cut them from one blank
+Cozy,Machine,Send to Masso (stick / MASSO Link outbox),masso_send_plan (dest_nc target stick|masso_link fake_stick only) / masso_send (dest_nc target live fake_stick only eject),built,published all-green sets only (sha256 vs PUBLISHED.json); stick by LABEL: Drive backup -> old root files to Old Files <date> -> copy + verify -> eject + prove; live gate ships OFF + Joe's click only; the G3's Wi-Fi route is MASSO Link's own protocol (no API) so it gets a checked outbox

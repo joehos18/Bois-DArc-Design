@@ -1,0 +1,18 @@
+{
+ "name": "Grok SianB Box copy 10-29",
+ "units": "in",
+ "params": {},
+ "components": {
+  "assembly": {
+   "type": "solidcraft",
+   "source": "assets/grok_sianb_box_copy_10_29_sc_v1.json"
+  }
+ },
+ "root": "assembly",
+ "reliefs": {},
+ "source": {
+  "app": "SolidCraft",
+  "file": "/path/to/workspace\\AppData\\Local\\CozyCAD\\exports\\Grok_SianB_Box_copy_10-29.json",
+  "sha256": "7528e79cab0595c66b7dcbdc985a1500b439d7dee22e605ffae65f30184fc50b"
+ }
+}

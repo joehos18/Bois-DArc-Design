@@ -1,0 +1,4 @@
+{"name": "cozycheck", "version": "1.0", "author": "Rowan", "api": "1",
+ "adds": ["check"], "menu": "Verify", "label": "CozyCheck",
+ "description": "Our G-code checker for the OneFinity + Masso G3: Masso words, travel, rapids into wood, bit load, plunges, jig floor, time, simulated wood picture. Runs /path/to/workspace/Claude/cozycheck/cozycheck.py (read-only import).",
+ "entry": "plugin:run", "permissions": ["read_model", "write_files"], "time_limit_s": 3600}

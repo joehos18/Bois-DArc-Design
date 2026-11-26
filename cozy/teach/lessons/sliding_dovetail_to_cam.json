@@ -1,0 +1,249 @@
+{
+ "title": "Esme: the sliding dovetail's programs",
+ "stem": "Esme Lesson - The Sliding Dovetail Programs",
+ "about": "Lesson 5 of the how-to series (10-23, Joe): the side and shelf from lesson 4 get their shop data, go to Cozy CAM (Send), and Cozy CAM makes, checks and publishes their programs, the Bath Hutch way: on the side, a 1/4 bit clears approach pockets past both ends and the middle, then the 1/2 in x 14 deg dovetail bit cuts the socket in one loop; on the shelf, standing END UP on the folding leaf, the 1/4 bit roughs each face and the dovetail bit cuts the tail in one loop. Six programs, published into the lesson folder only, never River or the REMOVABLE_USB_DRIVE. Joe can change any line: say = what Esme says, caption = the bar on screen, do = real clicks.",
+ "steps": [
+  {
+   "title": "Welcome",
+   "caption": "Esme - the sliding dovetail's CNC programs",
+   "say": "Hi, I'm Esme. Last time we drew a sliding dovetail. Today Cozy CAM makes the programs that cut it: the socket in the side and the tail on the shelf.",
+   "do": [],
+   "pause": 1.0
+  },
+  {
+   "title": "Where we left off",
+   "caption": "Lesson 4, quickly: the side, the shelf and their dovetail",
+   "say": "First, quickly, the side, the shelf and the dovetail from last time.",
+   "do": [
+    {
+     "replay": "sliding_dovetail.json"
+    },
+    {
+     "view": "iso"
+    },
+    {
+     "hold": 1
+    }
+   ]
+  },
+  {
+   "title": "Name the job",
+   "caption": "The design's name goes on every program",
+   "say": "The design is called Shelf Unit. Every program carries that name and the part's.",
+   "do": [
+    {
+     "name_copy": "Shelf Unit"
+    },
+    {
+     "hold": 0.5
+    }
+   ]
+  },
+  {
+   "title": "Tell Cozy CAM about the parts",
+   "caption": "COZY > Shop Data: click the side, Use the selected parts, Run - then the same for the shelf",
+   "say": "On the COZY tab, Shop Data. Click the side, then Use the selected parts: its type and cut list name come from its name, and it's cut flat on the bed. Run. Then the same for the shelf.",
+   "do": [
+    {
+     "click": "toolbar_tab:COZY"
+    },
+    {
+     "hold": 0.8
+    },
+    {
+     "click": "cozy.addin.shop_data"
+    },
+    {
+     "hold": 1
+    },
+    {
+     "pick": {
+      "world_in": [
+       0.75,
+       5,
+       9.5
+      ]
+     }
+    },
+    {
+     "hold": 0.5
+    },
+    {
+     "click": "addin:from_selection"
+    },
+    {
+     "hold": 1.2
+    },
+    {
+     "click": "addin:run"
+    },
+    {
+     "hold": 1.0
+    },
+    {
+     "key": "Escape"
+    },
+    {
+     "hold": 1.0
+    },
+    {
+     "click": "cozy.addin.shop_data"
+    },
+    {
+     "hold": 1
+    },
+    {
+     "pick": {
+      "world_in": [
+       7,
+       5,
+       5.75
+      ]
+     }
+    },
+    {
+     "hold": 0.5
+    },
+    {
+     "click": "addin:from_selection"
+    },
+    {
+     "hold": 1.2
+    },
+    {
+     "click": "addin:run"
+    },
+    {
+     "hold": 1.0
+    },
+    {
+     "key": "Escape"
+    },
+    {
+     "hold": 1.0
+    }
+   ]
+  },
+  {
+   "title": "Lock the shelf's sketch",
+   "caption": "Double-click Sketch2, SKETCH > AutoConstrain, Finish Sketch",
+   "say": "One habit before we send. The shelf's rectangle was placed by a click, so nothing holds it there yet, and Cozy CAM won't cut from a sketch that can move. Double-click its sketch, AutoConstrain locks it where it is, and Finish.",
+   "do": [
+    {
+     "double": "row:Sketch2"
+    },
+    {
+     "hold": 1.2
+    },
+    {
+     "click": "sketch.auto_constrain"
+    },
+    {
+     "hold": 1.0
+    },
+    {
+     "click": "sketch.finish"
+    },
+    {
+     "hold": 1.0
+    }
+   ]
+  },
+  {
+   "title": "Send to Cozy CAM",
+   "caption": "COZY tab > Send to Cozy CAM",
+   "say": "Now Send. Cozy CAM reads the dovetail straight from the joint we made: the socket's mouth, its floor and the fourteen degrees of the bit, and checks them against both parts.",
+   "do": [
+    {
+     "click": "toolbar_tab:COZY"
+    },
+    {
+     "hold": 0.8
+    },
+    {
+     "click": "cozy.send"
+    },
+    {
+     "wait": "cozy"
+    },
+    {
+     "hold": 1
+    }
+   ]
+  },
+  {
+   "title": "The setups",
+   "caption": "Setups: the side flat on the bed, the shelf END UP on the folding leaf",
+   "say": "Three setups. The side lies flat: a quarter inch bit clears an approach pocket past each end and the middle, then the dovetail bit drops into the pocket and cuts the socket in one loop, in along one wall and back along the other. It never plunges into wood. The shelf is cut to size flat, then stands on its end on the folding leaf, and the dovetail bit makes both cheeks in one loop round the end.",
+   "do": [
+    {
+     "click": "cozy.cam.tree"
+    },
+    {
+     "wait": "cozy"
+    },
+    {
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "title": "Make the programs",
+   "caption": "Generate: simulated, checked by CozyCheck, and the dovetail's section proved",
+   "say": "Generate makes the programs and checks every one. For the dovetail bit there's one more check: Cozy CAM reads the finished program back and proves the cut is the joint's exact shape, to half a thousandth.",
+   "do": [
+    {
+     "click": "cozy.cam.generate"
+    }
+   ],
+   "after": [
+    {
+     "wait": "job"
+    },
+    {
+     "click": "cozy.cam.tree"
+    },
+    {
+     "wait": "cozy"
+    },
+    {
+     "hold": 2
+    }
+   ]
+  },
+  {
+   "title": "Publish",
+   "caption": "Publish: six programs, named the date and what they are",
+   "say": "Publish writes the six programs, each named the date and what it is. For this lesson they go into the lesson folder.",
+   "do": [
+    {
+     "publish_here": true
+    },
+    {
+     "click": "cozy.cam.publish"
+    },
+    {
+     "wait": "cozy"
+    },
+    {
+     "published": {
+      "min": 6
+     }
+    },
+    {
+     "hold": 2
+    }
+   ]
+  },
+  {
+   "title": "That's it",
+   "caption": "Socket and tail - ready for the CNC",
+   "say": "That's the sliding dovetail, from the drawing to the programs. Cut the socket first, then try the tail in it before the glue.",
+   "do": [
+    {
+     "hold": 2
+    }
+   ]
+  }
+ ]
+}

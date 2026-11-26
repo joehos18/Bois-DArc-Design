@@ -1,0 +1,354 @@
+{
+ "name": "door",
+ "path": "door",
+ "component": "door",
+ "kind": "assembly",
+ "linked": false,
+ "mirrored": null,
+ "side": null,
+ "at": [
+  0,
+  0,
+  0
+ ],
+ "children": [
+  {
+   "name": "stile_R",
+   "path": "door/stile_R",
+   "component": "door/door_stile",
+   "kind": "part",
+   "linked": false,
+   "mirrored": null,
+   "side": null,
+   "at": [
+    8.375,
+    0.0,
+    0.0
+   ],
+   "local_box": [
+    0.0,
+    0.0,
+    0.0,
+    2.0,
+    0.875,
+    17.875
+   ],
+   "world_box": [
+    8.375,
+    0.0,
+    0.0,
+    10.375,
+    0.875,
+    17.875
+   ],
+   "volume": 26.505188,
+   "bodies": {
+    "wood": 1,
+    "tool": 3
+   },
+   "shop": {
+    "species": "pine",
+    "grain": "z",
+    "setup": "flat",
+    "cutname": "Door stile"
+   },
+   "proof": {
+    "volume": 26.505188,
+    "base": 31.28125,
+    "removed": {
+     "mortise_bot": 0.380953,
+     "mortise_top": 0.380953,
+     "rabbet": 4.014155
+    },
+    "solids": 1,
+    "faces": 22,
+    "box": [
+     0.0,
+     0.0,
+     0.0,
+     2.0,
+     0.875,
+     17.875
+    ]
+   }
+  },
+  {
+   "name": "stile_L",
+   "path": "door/stile_L",
+   "component": "door/door_stile",
+   "kind": "part",
+   "linked": true,
+   "mirrored": "x",
+   "side": "LEFT",
+   "at": [
+    2.0,
+    0.0,
+    0.0
+   ],
+   "local_box": [
+    0.0,
+    0.0,
+    0.0,
+    2.0,
+    0.875,
+    17.875
+   ],
+   "world_box": [
+    0.0,
+    0.0,
+    0.0,
+    2.0,
+    0.875,
+    17.875
+   ],
+   "volume": 26.505188,
+   "bodies": {
+    "wood": 1,
+    "tool": 3
+   },
+   "shop": {
+    "species": "pine",
+    "grain": "z",
+    "setup": "flat",
+    "cutname": "Door stile"
+   },
+   "proof": {
+    "volume": 26.505188,
+    "base": 31.28125,
+    "removed": {
+     "mortise_bot": 0.380953,
+     "mortise_top": 0.380953,
+     "rabbet": 4.014155
+    },
+    "solids": 1,
+    "faces": 22,
+    "box": [
+     0.0,
+     0.0,
+     0.0,
+     2.0,
+     0.875,
+     17.875
+    ]
+   }
+  },
+  {
+   "name": "rail_bot",
+   "path": "door/rail_bot",
+   "component": "door/door_rail",
+   "kind": "part",
+   "linked": false,
+   "mirrored": null,
+   "side": null,
+   "at": [
+    1.125,
+    0.0,
+    0.0
+   ],
+   "local_box": [
+    0.0,
+    0.0,
+    0.0,
+    8.125,
+    0.875,
+    2.0
+   ],
+   "world_box": [
+    1.125,
+    0.0,
+    0.0,
+    9.25,
+    0.875,
+    2.0
+   ],
+   "volume": 10.09668,
+   "bodies": {
+    "wood": 1,
+    "tool": 9
+   },
+   "shop": {
+    "species": "pine",
+    "grain": "x",
+    "setup": "flat",
+    "cutname": "Door rail"
+   },
+   "proof": {
+    "volume": 10.09668,
+    "base": 14.21875,
+    "removed": {
+     "shoulder_left_1": 0.492188,
+     "shoulder_left_2": 0.492187,
+     "shoulder_left_3": 0.102539,
+     "shoulder_left_4": 0.102539,
+     "shoulder_right_1": 0.492188,
+     "shoulder_right_2": 0.492187,
+     "shoulder_right_3": 0.102539,
+     "shoulder_right_4": 0.102539,
+     "rabbet": 1.743164
+    },
+    "solids": 1,
+    "faces": 20,
+    "box": [
+     0.0,
+     0.0,
+     0.0,
+     8.125,
+     0.875,
+     2.0
+    ]
+   }
+  },
+  {
+   "name": "rail_top",
+   "path": "door/rail_top",
+   "component": "door/door_rail",
+   "kind": "part",
+   "linked": true,
+   "mirrored": "z",
+   "side": null,
+   "at": [
+    1.125,
+    0.0,
+    17.875
+   ],
+   "local_box": [
+    0.0,
+    0.0,
+    0.0,
+    8.125,
+    0.875,
+    2.0
+   ],
+   "world_box": [
+    1.125,
+    0.0,
+    15.875,
+    9.25,
+    0.875,
+    17.875
+   ],
+   "volume": 10.09668,
+   "bodies": {
+    "wood": 1,
+    "tool": 9
+   },
+   "shop": {
+    "species": "pine",
+    "grain": "x",
+    "setup": "flat",
+    "cutname": "Door rail"
+   },
+   "proof": {
+    "volume": 10.09668,
+    "base": 14.21875,
+    "removed": {
+     "shoulder_left_1": 0.492188,
+     "shoulder_left_2": 0.492187,
+     "shoulder_left_3": 0.102539,
+     "shoulder_left_4": 0.102539,
+     "shoulder_right_1": 0.492188,
+     "shoulder_right_2": 0.492187,
+     "shoulder_right_3": 0.102539,
+     "shoulder_right_4": 0.102539,
+     "rabbet": 1.743164
+    },
+    "solids": 1,
+    "faces": 20,
+    "box": [
+     0.0,
+     0.0,
+     0.0,
+     8.125,
+     0.875,
+     2.0
+    ]
+   }
+  },
+  {
+   "name": "panel",
+   "path": "door/panel",
+   "component": "door/door_panel",
+   "kind": "part",
+   "linked": false,
+   "mirrored": null,
+   "side": null,
+   "at": [
+    1.6123750000000001,
+    0.0625,
+    1.625
+   ],
+   "local_box": [
+    0.0,
+    -0.0,
+    0.0,
+    7.15025,
+    0.6875,
+    14.625
+   ],
+   "world_box": [
+    1.612375,
+    0.0625,
+    1.625,
+    8.762625,
+    0.75,
+    16.25
+   ],
+   "volume": 57.638898,
+   "bodies": {
+    "wood": 1,
+    "tool": 1
+   },
+   "shop": {
+    "species": "pine",
+    "grain": "z",
+    "setup": "flat",
+    "cutname": "Door panel"
+   },
+   "proof": {
+    "volume": 57.638898,
+    "base": 65.309641,
+    "removed": {
+     "carving_seat": 7.670742
+    },
+    "solids": 1,
+    "faces": 16,
+    "box": [
+     0.0,
+     0.0,
+     0.0,
+     7.15025,
+     0.6875,
+     14.625
+    ]
+   }
+  }
+ ],
+ "joints": [
+  {
+   "a": "rail_bot",
+   "b": "stile_L",
+   "kind": "M&T"
+  },
+  {
+   "a": "rail_bot",
+   "b": "stile_R",
+   "kind": "M&T"
+  },
+  {
+   "a": "rail_top",
+   "b": "stile_L",
+   "kind": "M&T"
+  },
+  {
+   "a": "rail_top",
+   "b": "stile_R",
+   "kind": "M&T"
+  },
+  {
+   "a": "panel",
+   "b": "rail_bot",
+   "kind": "floats (rabbet, turn-buttons)",
+   "contact": false
+  }
+ ]
+}

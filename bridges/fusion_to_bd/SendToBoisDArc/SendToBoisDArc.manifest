@@ -1,0 +1,10 @@
+{
+	"autodeskProduct":	"Fusion",
+	"type":	"script",
+	"author":	"Our Cozy Shop (Bois D'Arc Design)",
+	"description":	{
+		"":	"Export the active Fusion 360 design (STEP geometry + full CAM setups, tools, feeds, and operations) straight into Bois D'Arc Design."
+	},
+	"supportedOS":	"windows|mac",
+	"editEnabled":	true
+}

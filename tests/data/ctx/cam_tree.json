@@ -1,0 +1,304 @@
+{
+ "doc": "Dresser Door",
+ "date": "10-17-2026",
+ "setups": [
+  {
+   "id": "S-tenons",
+   "type": "leaf",
+   "label": "Dresser Door Rail Tenons",
+   "parts": [],
+   "zero": "X0 = rail EDGE, Y0 = rail FACE, Z0 = the END face",
+   "setup": "4 ends = rail_top + rail_bot, BOTH ends each (rails 8-1/8 long)",
+   "light": "green",
+   "ops": [
+    {
+     "id": "S-tenons/1",
+     "kind": "leaf_tenon",
+     "label": "Dresser Door Rail Tenons",
+     "file": "10-17-2026 Dresser Door Rail Tenons.nc",
+     "tool": 1,
+     "feeds": {
+      "feed": 70,
+      "finish_feed": 60,
+      "plunge": 15,
+      "depth_per_pass": 0.25
+     },
+     "why": {
+      "tool": "T1 1/2 compression: the leaf tenon method (wardrobe V01-V05) - 3 loops outside in, the last is the tenon face",
+      "feeds": "Joe's tenon feeds 70/60 IPM, 0.25 per pass",
+      "setup": "rail END-UP on the vertical leaf: the tenon is centred both ways, so either edge and either face can be the zero",
+      "order": "tenons FIRST: the rails then go on edge for their rabbets, between the finished shoulders"
+     },
+     "light": "green",
+     "status": "PASS (own audit + CozyCheck)",
+     "inputs_hash": "274bd61ce766f01e",
+     "masso_min": 2.2,
+     "generated": "2026-10-17 14:30:00"
+    }
+   ],
+   "picture": "/path/to/workspace/Claude/cozycad/projects/Dresser Door/cam/workspace/S-tenons/cozycheck_run/tenons/after.png"
+  },
+  {
+   "id": "S-stile-L",
+   "type": "flat",
+   "label": "Dresser Door Stile Left",
+   "parts": [
+    "door/stile_L"
+   ],
+   "zero": "stile ON EDGE, INNER edge up, BOTTOM end toward the left fence, BACK face toward the front fence",
+   "setup": "stile 17-7/8 x 2 x 7/8; Inside corners keep the bit radius (r 1/8): PARE the mortise corners square or round the tenon edges; round the panel corners r 1/8",
+   "light": "red",
+   "ops": [
+    {
+     "id": "S-stile-L/1",
+     "kind": "flat",
+     "label": "Dresser Door Stile Left",
+     "file": "10-17-2026 Dresser Door Stile Left.nc",
+     "tool": 2,
+     "feeds": {
+      "feed": 100,
+      "plunge": 15,
+      "depth_per_pass": 0.125
+     },
+     "why": {
+      "tool": "T2 1/4 upcut: narrower than the 5/16 mortise, clears its chips, and its 1 in flute reaches the 15/16 mortise",
+      "feeds": "Joe 10-14: channels 0.125 per pass at 100 IPM (shop-default)",
+      "setup": "ON EDGE with the INNER edge up: every mortise and the rabbet open onto that one face - one program, one setup",
+      "zero": "2x3x4 block 2 in off both fences: run-outs never reach a fence; zero = the fence corner",
+      "hand": "the LEFT stile is the mirrored instance: its own program, and the frame is checked right-handed (no mirror image)"
+     },
+     "light": "red",
+     "status": "T2 OVERLOADED: takes up to 0.07 sq in",
+     "inputs_hash": "03e2f228a5b4570c",
+     "masso_min": null,
+     "generated": null
+    }
+   ]
+  },
+  {
+   "id": "S-stile-R",
+   "type": "flat",
+   "label": "Dresser Door Stile Right",
+   "parts": [
+    "door/stile_R"
+   ],
+   "zero": "stile ON EDGE, INNER edge up, BOTTOM end toward the left fence, FRONT face toward the front fence",
+   "setup": "stile 17-7/8 x 2 x 7/8; Inside corners keep the bit radius (r 1/8): PARE the mortise corners square or round the tenon edges; round the panel corners r 1/8",
+   "light": "yellow",
+   "ops": [
+    {
+     "id": "S-stile-R/1",
+     "kind": "flat",
+     "label": "Dresser Door Stile Right",
+     "file": "10-17-2026 Dresser Door Stile Right.nc",
+     "tool": 2,
+     "feeds": {
+      "feed": 100,
+      "plunge": 15,
+      "depth_per_pass": 0.125
+     },
+     "why": {
+      "tool": "T2 1/4 upcut: narrower than the 5/16 mortise, clears its chips, and its 1 in flute reaches the 15/16 mortise",
+      "feeds": "Joe 10-14: channels 0.125 per pass at 100 IPM (shop-default)",
+      "setup": "ON EDGE with the INNER edge up: every mortise and the rabbet open onto that one face - one program, one setup",
+      "zero": "2x3x4 block 2 in off both fences: run-outs never reach a fence; zero = the fence corner",
+      "hand": "the frame is checked right-handed (no mirror image)"
+     },
+     "light": "yellow",
+     "status": "not generated yet",
+     "inputs_hash": "999a82542dcaba1c",
+     "masso_min": null,
+     "generated": null
+    }
+   ]
+  },
+  {
+   "id": "S-rail-bot",
+   "type": "flat",
+   "label": "Dresser Door Rail Bottom",
+   "parts": [
+    "door/rail_bot"
+   ],
+   "zero": "rail ON EDGE, TOP edge up, LEFT end toward the left fence, FRONT face toward the front fence",
+   "setup": "rail 8-1/8 x 2 x 7/8 on edge (tenons cut first on the leaf)",
+   "light": "yellow",
+   "ops": [
+    {
+     "id": "S-rail-bot/1",
+     "kind": "flat",
+     "label": "Dresser Door Rail Bottom",
+     "file": "10-17-2026 Dresser Door Rail Bottom.nc",
+     "tool": 2,
+     "feeds": {
+      "feed": 100,
+      "plunge": 15,
+      "depth_per_pass": 0.125
+     },
+     "why": {
+      "tool": "T2 1/4 upcut: narrower than the 5/16 mortise, clears its chips, and its 1 in flute reaches the 15/16 mortise",
+      "feeds": "Joe 10-14: channels 0.125 per pass at 100 IPM (shop-default)",
+      "setup": "ON EDGE with the INNER edge up: every mortise and the rabbet open onto that one face - one program, one setup",
+      "zero": "2x3x4 block 2 in off both fences: run-outs never reach a fence; zero = the fence corner",
+      "hand": "the frame is checked right-handed (no mirror image)"
+     },
+     "light": "yellow",
+     "status": "not generated yet",
+     "inputs_hash": "cb0dae797864cc20",
+     "masso_min": null,
+     "generated": null
+    }
+   ]
+  },
+  {
+   "id": "S-rail-top",
+   "type": "flat",
+   "label": "Dresser Door Rail Top",
+   "parts": [
+    "door/rail_top"
+   ],
+   "zero": "rail ON EDGE, BOTTOM edge up, LEFT end toward the left fence, BACK face toward the front fence",
+   "setup": "rail 8-1/8 x 2 x 7/8 on edge (tenons cut first on the leaf)",
+   "light": "yellow",
+   "ops": [
+    {
+     "id": "S-rail-top/1",
+     "kind": "flat",
+     "label": "Dresser Door Rail Top",
+     "file": "10-17-2026 Dresser Door Rail Top.nc",
+     "tool": 2,
+     "feeds": {
+      "feed": 100,
+      "plunge": 15,
+      "depth_per_pass": 0.125
+     },
+     "why": {
+      "tool": "T2 1/4 upcut: narrower than the 5/16 mortise, clears its chips, and its 1 in flute reaches the 15/16 mortise",
+      "feeds": "Joe 10-14: channels 0.125 per pass at 100 IPM (shop-default)",
+      "setup": "ON EDGE with the INNER edge up: every mortise and the rabbet open onto that one face - one program, one setup",
+      "zero": "2x3x4 block 2 in off both fences: run-outs never reach a fence; zero = the fence corner",
+      "hand": "the frame is checked right-handed (no mirror image)"
+     },
+     "light": "yellow",
+     "status": "not generated yet",
+     "inputs_hash": "c970a700ad39e29f",
+     "masso_min": null,
+     "generated": null
+    }
+   ]
+  },
+  {
+   "id": "S-panel",
+   "type": "carving",
+   "label": "Door Panel (carving blank)",
+   "parts": [
+    "door/panel"
+   ],
+   "zero": "X0 Y0 = the BLANK front-left corner, Z0 = blank top",
+   "setup": "ONE pine glue-up blank 8.65 x 16.12 x 0.6875, GRAIN FRONT-TO-BACK (along Y), show face UP, against the front + left fences; screws/clamps only in the outer 3/4 margin",
+   "light": "yellow",
+   "ops": [
+    {
+     "id": "S-panel/R",
+     "kind": "relief_rough",
+     "step": "R",
+     "label": "Dresser Door Panel Rough",
+     "file": "10-17-2026 Dresser Door Panel Rough.nc",
+     "tool": 2,
+     "feeds": {
+      "feed": 250,
+      "plunge": 30
+     },
+     "why": {
+      "tool": "T2 1/4 upcut rough: the carving's valleys are too narrow for the 1/2; zig-zag both ways (Joe 10-11), leaves 0.03"
+     },
+     "light": "yellow",
+     "status": "not generated yet",
+     "inputs_hash": "fe48aec425ee3dec",
+     "masso_min": null,
+     "generated": null
+    },
+    {
+     "id": "S-panel/F",
+     "kind": "relief",
+     "step": "F",
+     "label": "Dresser Door Panel Finish",
+     "file": "10-17-2026 Dresser Door Panel Finish.nc",
+     "tool": 7,
+     "feeds": {
+      "feed": 300,
+      "plunge": 40
+     },
+     "why": {
+      "tool": "T7 1/4 ball finish at 0.05 stepover, Joe's 300 IPM relief feed"
+     },
+     "light": "yellow",
+     "status": "not generated yet",
+     "inputs_hash": "22ff916ae8816ac1",
+     "masso_min": null,
+     "generated": null
+    },
+    {
+     "id": "S-panel/D",
+     "kind": "relief",
+     "step": "D",
+     "label": "Dresser Door Panel Detail",
+     "file": "10-17-2026 Dresser Door Panel Detail.nc",
+     "tool": 8,
+     "feeds": {
+      "feed": 250,
+      "plunge": 25
+     },
+     "why": {
+      "tool": "T8 1/8 tapered ball only where the 1/4 ball left more than 0.008 (rest areas)"
+     },
+     "light": "yellow",
+     "status": "not generated yet",
+     "inputs_hash": "97dd0e78c17d5f5d",
+     "masso_min": null,
+     "generated": null
+    },
+    {
+     "id": "S-panel/E",
+     "kind": "relief",
+     "step": "E",
+     "label": "Dresser Door Panel Fine Detail",
+     "file": "10-17-2026 Dresser Door Panel Fine Detail.nc",
+     "tool": 9,
+     "feeds": {
+      "feed": 150,
+      "plunge": 15
+     },
+     "why": {
+      "tool": "T9 1/16 tapered ball only where the 1/8 tip still left wood (the GATE asked for an R1/32 rest pass)"
+     },
+     "light": "yellow",
+     "status": "not generated yet",
+     "inputs_hash": "56921086e999c45a",
+     "masso_min": null,
+     "generated": null
+    },
+    {
+     "id": "S-panel/C",
+     "kind": "relief",
+     "step": "C",
+     "label": "Dresser Door Panel Cutout",
+     "file": "10-17-2026 Dresser Door Panel Cutout.nc",
+     "tool": 5,
+     "feeds": {
+      "feed": 100,
+      "plunge": 20
+     },
+     "why": {
+      "tool": "T5 1/4 compression cut-out: clean top AND bottom edge; 4 tabs by arc length hold the panel"
+     },
+     "light": "yellow",
+     "status": "not generated yet",
+     "inputs_hash": "e539304098453dc5",
+     "masso_min": null,
+     "generated": null
+    }
+   ]
+  }
+ ],
+ "all_green": false
+}

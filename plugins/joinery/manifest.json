@@ -1,0 +1,4 @@
+{"name": "joinery", "version": "1.0", "author": "Rowan", "api": "1",
+ "adds": ["cam_strategy"], "menu": "CAM", "label": "Joinery from the model",
+ "description": "Pockets for every cut that opens onto the UP face (mortises, rabbets, dados, grooves), handedness guard, open-edge rule, 1/8 per pass at 100 IPM; tenons on the vertical leaf. The dresser's joinery_cam, copied into Cozy CAD.",
+ "entry": "plugin:run", "permissions": ["read_model", "write_files"], "time_limit_s": 1800}

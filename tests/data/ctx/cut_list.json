@@ -1,0 +1,46 @@
+[
+ {
+  "component": "door/door_stile",
+  "part": "Door stile",
+  "qty": 2,
+  "T": 0.875,
+  "W": 2.0,
+  "L": 17.875,
+  "species": "pine",
+  "grain": "z",
+  "setup": "flat",
+  "uses": [
+   "door/stile_R",
+   "door/stile_L (LEFT, mirrored)"
+  ]
+ },
+ {
+  "component": "door/door_rail",
+  "part": "Door rail",
+  "qty": 2,
+  "T": 0.875,
+  "W": 2.0,
+  "L": 8.125,
+  "species": "pine",
+  "grain": "x",
+  "setup": "flat",
+  "uses": [
+   "door/rail_bot",
+   "door/rail_top (mirrored)"
+  ]
+ },
+ {
+  "component": "door/door_panel",
+  "part": "Door panel",
+  "qty": 1,
+  "T": 0.6875,
+  "W": 7.15025,
+  "L": 14.625,
+  "species": "pine",
+  "grain": "z",
+  "setup": "flat",
+  "uses": [
+   "door/panel"
+  ]
+ }
+]

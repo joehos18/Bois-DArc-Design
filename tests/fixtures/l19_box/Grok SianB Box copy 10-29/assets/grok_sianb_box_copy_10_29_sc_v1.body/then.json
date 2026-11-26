@@ -1,0 +1,179 @@
+{
+ "commands": [
+  {
+   "command": "cozy.mfg.native_body",
+   "params": {
+    "body": "Back",
+    "tol_mm": 0.01,
+    "grid_mm": 0.5,
+    "depths": [
+     {
+      "view": "top",
+      "spacing_mm": 0.254,
+      "margin_mm": 12.7,
+      "region": "curved",
+      "file": "/path/to/workspace/AppData/Local/CozyCAD/exports/Grok_SianB_Box_copy_10-29.body/Back_top.f32"
+     },
+     {
+      "view": "bottom",
+      "spacing_mm": 0.254,
+      "margin_mm": 12.7,
+      "region": "curved",
+      "file": "/path/to/workspace/AppData/Local/CozyCAD/exports/Grok_SianB_Box_copy_10-29.body/Back_bottom.f32"
+     }
+    ],
+    "grain": "x"
+   }
+  },
+  {
+   "command": "file.export",
+   "params": {
+    "path": "/path/to/workspace/AppData/Local/CozyCAD/exports/Grok_SianB_Box_copy_10-29.body/Back.step",
+    "format": "step",
+    "bodies": [
+     "Back"
+    ]
+   }
+  },
+  {
+   "command": "cozy.mfg.native_body",
+   "params": {
+    "body": "Bottom",
+    "tol_mm": 0.01,
+    "grid_mm": 0.5,
+    "depths": [
+     {
+      "view": "top",
+      "spacing_mm": 0.254,
+      "margin_mm": 12.7,
+      "region": "curved",
+      "file": "/path/to/workspace/AppData/Local/CozyCAD/exports/Grok_SianB_Box_copy_10-29.body/Bottom_top.f32"
+     },
+     {
+      "view": "bottom",
+      "spacing_mm": 0.254,
+      "margin_mm": 12.7,
+      "region": "curved",
+      "file": "/path/to/workspace/AppData/Local/CozyCAD/exports/Grok_SianB_Box_copy_10-29.body/Bottom_bottom.f32"
+     }
+    ],
+    "grain": "x"
+   }
+  },
+  {
+   "command": "file.export",
+   "params": {
+    "path": "/path/to/workspace/AppData/Local/CozyCAD/exports/Grok_SianB_Box_copy_10-29.body/Bottom.step",
+    "format": "step",
+    "bodies": [
+     "Bottom"
+    ]
+   }
+  },
+  {
+   "command": "cozy.mfg.native_body",
+   "params": {
+    "body": "Front",
+    "tol_mm": 0.01,
+    "grid_mm": 0.5,
+    "depths": [
+     {
+      "view": "top",
+      "spacing_mm": 0.254,
+      "margin_mm": 12.7,
+      "region": "curved",
+      "file": "/path/to/workspace/AppData/Local/CozyCAD/exports/Grok_SianB_Box_copy_10-29.body/Front_top.f32"
+     },
+     {
+      "view": "bottom",
+      "spacing_mm": 0.254,
+      "margin_mm": 12.7,
+      "region": "curved",
+      "file": "/path/to/workspace/AppData/Local/CozyCAD/exports/Grok_SianB_Box_copy_10-29.body/Front_bottom.f32"
+     }
+    ],
+    "grain": "x"
+   }
+  },
+  {
+   "command": "file.export",
+   "params": {
+    "path": "/path/to/workspace/AppData/Local/CozyCAD/exports/Grok_SianB_Box_copy_10-29.body/Front.step",
+    "format": "step",
+    "bodies": [
+     "Front"
+    ]
+   }
+  },
+  {
+   "command": "cozy.mfg.native_body",
+   "params": {
+    "body": "Side_L",
+    "tol_mm": 0.01,
+    "grid_mm": 0.5,
+    "depths": [
+     {
+      "view": "top",
+      "spacing_mm": 0.254,
+      "margin_mm": 12.7,
+      "region": "curved",
+      "file": "/path/to/workspace/AppData/Local/CozyCAD/exports/Grok_SianB_Box_copy_10-29.body/Side_L_top.f32"
+     },
+     {
+      "view": "bottom",
+      "spacing_mm": 0.254,
+      "margin_mm": 12.7,
+      "region": "curved",
+      "file": "/path/to/workspace/AppData/Local/CozyCAD/exports/Grok_SianB_Box_copy_10-29.body/Side_L_bottom.f32"
+     }
+    ],
+    "grain": "y"
+   }
+  },
+  {
+   "command": "file.export",
+   "params": {
+    "path": "/path/to/workspace/AppData/Local/CozyCAD/exports/Grok_SianB_Box_copy_10-29.body/Side_L.step",
+    "format": "step",
+    "bodies": [
+     "Side_L"
+    ]
+   }
+  },
+  {
+   "command": "cozy.mfg.native_body",
+   "params": {
+    "body": "Side_R",
+    "tol_mm": 0.01,
+    "grid_mm": 0.5,
+    "depths": [
+     {
+      "view": "top",
+      "spacing_mm": 0.254,
+      "margin_mm": 12.7,
+      "region": "curved",
+      "file": "/path/to/workspace/AppData/Local/CozyCAD/exports/Grok_SianB_Box_copy_10-29.body/Side_R_top.f32"
+     },
+     {
+      "view": "bottom",
+      "spacing_mm": 0.254,
+      "margin_mm": 12.7,
+      "region": "curved",
+      "file": "/path/to/workspace/AppData/Local/CozyCAD/exports/Grok_SianB_Box_copy_10-29.body/Side_R_bottom.f32"
+     }
+    ],
+    "grain": "y"
+   }
+  },
+  {
+   "command": "file.export",
+   "params": {
+    "path": "/path/to/workspace/AppData/Local/CozyCAD/exports/Grok_SianB_Box_copy_10-29.body/Side_R.step",
+    "format": "step",
+    "bodies": [
+     "Side_R"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "about": "L19 (Rowan 10-29, ruling a): which named-route parts are plain (no cut features of their own) and so get a body-style profile job on Send. Both twins read this file: CozyCAD tests/fixtures/l19_plain_part.json and CozyCAD-Rust crates/cozy-camjobs/tests/fixtures/l19_plain_part.json are the same bytes.",
+  "cases": [
+    {"name": "box bottom", "definition": {"cutlist": "seat", "stock": [12.0, 12.0, 1.0], "cuts": [], "adds": [], "grain": "", "setup": "flat"}, "plain": true},
+    {"name": "no feature keys", "definition": {"cutlist": "seat", "stock": [12.0, 12.0, 1.0]}, "plain": true},
+    {"name": "a dado", "definition": {"cutlist": "seat", "stock": [12.0, 12.0, 1.0], "cuts": [{"name": "dado", "kind": "dado", "why": "", "box": [0.0, 0.0, 0.5, 12.0, 0.75, 0.5]}], "adds": []}, "plain": false},
+    {"name": "an add", "definition": {"cutlist": "seat", "stock": [12.0, 12.0, 1.0], "cuts": [], "adds": [{"name": "tenon"}]}, "plain": false},
+    {"name": "a relief", "definition": {"cutlist": "seat", "stock": [12.0, 12.0, 1.0], "relief": {"file": "x.npy"}}, "plain": false},
+    {"name": "a tongue", "definition": {"cutlist": "seat", "stock": [12.0, 12.0, 1.0], "tongue": {"side": "left"}}, "plain": false},
+    {"name": "empty relief (S2: any key off the allowlist is not plain, even empty)", "definition": {"cutlist": "seat", "stock": [12.0, 12.0, 1.0], "relief": null, "tongue": {}}, "plain": false},
+    {"name": "the real SianB Bottom (importer keys)", "definition": {"cutlist": "Bottom", "stock": [9.0, 6.0, 0.25], "cuts": [], "adds": [], "grain": "", "setup": "flat", "note": "", "source": "SolidCraft component Bottom"}, "plain": true},
+    {"name": "structural", "definition": {"cutlist": "seat", "stock": [12.0, 12.0, 1.0], "cuts": [], "adds": [], "structural": true}, "plain": true},
+    {"name": "holes", "definition": {"cutlist": "seat", "stock": [12.0, 12.0, 1.0], "cuts": [], "adds": [], "holes": [{"d": 0.25}]}, "plain": false},
+    {"name": "an unknown future key", "definition": {"cutlist": "seat", "stock": [12.0, 12.0, 1.0], "cuts": [], "adds": [], "inlay": {"kind": "future"}}, "plain": false},
+    {"name": "an unknown key, empty", "definition": {"cutlist": "seat", "stock": [12.0, 12.0, 1.0], "cuts": [], "adds": [], "chamfers": []}, "plain": false},
+    {"name": "only note and source beyond the core keys (approved extras)", "definition": {"cutlist": "seat", "stock": [12.0, 12.0, 1.0], "note": "glue last", "source": "SolidCraft component seat"}, "plain": true},
+    {"name": "note and source plus an unknown key", "definition": {"cutlist": "seat", "stock": [12.0, 12.0, 1.0], "note": "", "source": "SolidCraft component seat", "holes": [{"d": 0.25}]}, "plain": false}
+  ]
+}

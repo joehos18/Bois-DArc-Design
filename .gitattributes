@@ -1,0 +1,2 @@
+# test fixtures are byte-compared with generated programs: keep LF on every checkout (Windows core.autocrlf=true gave CRLF)
+tests/fixtures/** -text

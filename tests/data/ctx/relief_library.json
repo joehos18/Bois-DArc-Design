@@ -1,0 +1,34 @@
+[
+ {
+  "id": "a1b2c3d4",
+  "name": "WD_door_hm16",
+  "path": "/path/to/workspace\\Claude\\designs\\welsh_dresser\\carvings\\hi3d\\WD_door_hm16.png",
+  "kind": "hm16",
+  "w_in": 3.6365,
+  "h_in": 11.25,
+  "depth_in": 0.1848,
+  "source": "Welsh Dresser carvings",
+  "engine": "Hi3D",
+  "tags": [
+   "acanthus",
+   "diamond",
+   "door"
+  ],
+  "thumb": "/path/to/workspace\\Claude\\cozycad\\shopdata\\relief_cache\\a1b2c3d4.png"
+ },
+ {
+  "id": "e5f6a7b8",
+  "name": "horse_head_cameo",
+  "path": "/path/to/shop-drive\\1 Joes Folder\\Our Cozy Shop\\3D Reliefs\\horse_head.stl",
+  "kind": "stl",
+  "w_in": 6.0,
+  "h_in": 8.0,
+  "depth_in": 0.5,
+  "source": "3D Reliefs",
+  "engine": "Carveco",
+  "tags": [
+   "horse"
+  ],
+  "thumb": null
+ }
+]

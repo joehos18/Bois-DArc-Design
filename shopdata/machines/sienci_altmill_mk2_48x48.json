@@ -1,0 +1,66 @@
+{
+  "id": "sienci_altmill_mk2_48x48",
+  "short": "AltMill",
+  "name": "Sienci Labs AltMill MK2 48x48 (SuperLongBoard grblHAL)",
+  "version": 1,
+  "units": "in",
+  "controller": "Sienci SuperLongBoard (grblHAL, closed-loop steppers, gSender, inch)",
+  "post": "grblhal_inch",
+  "extension": ".nc",
+  "cutting_area": {
+    "x": 49.2,
+    "y": 49.0,
+    "z": 6.7,
+    "note": "Sienci AltMill MK2 48 x 48 in"
+  },
+  "spindle": {
+    "kw": 1.5,
+    "max_rpm": 24000,
+    "program_dwell": "G4 P2.0 (seconds)"
+  },
+  "words": {
+    "supported_g": [
+      "G0",
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "G17",
+      "G18",
+      "G19",
+      "G20",
+      "G21",
+      "G28",
+      "G53",
+      "G54",
+      "G55",
+      "G56",
+      "G57",
+      "G58",
+      "G59",
+      "G90",
+      "G91",
+      "G93",
+      "G94"
+    ],
+    "supported_m": [
+      "M0",
+      "M1",
+      "M3",
+      "M5",
+      "M6",
+      "M7",
+      "M8",
+      "M9",
+      "M30"
+    ],
+    "work_offsets": [
+      "G54",
+      "G55",
+      "G56",
+      "G57",
+      "G58",
+      "G59"
+    ]
+  }
+}

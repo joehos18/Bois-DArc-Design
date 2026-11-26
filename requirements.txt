@@ -1,0 +1,11 @@
+# Bois D'Arc Design - Permissive Open-Source Core Dependencies (BSD / MIT / Apache-2.0 / PSF)
+# Note: Optional PDF vector/plan reading is NOT bundled here (requires a separate third-party PDF backend).
+numpy>=1.26
+shapely>=2.0
+scipy>=1.11
+trimesh>=4.0
+Pillow>=10.0
+matplotlib>=3.8
+ezdxf>=1.1
+fonttools>=4.47
+pyclipper>=1.3

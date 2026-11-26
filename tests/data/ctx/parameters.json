@@ -1,0 +1,78 @@
+{
+ "DoorWidth": {
+  "value": 10.375,
+  "note": "overall door width (opening 10-1/2 less 1/16 gap each side)"
+ },
+ "DoorHeight": {
+  "value": 17.875,
+  "note": "overall door height"
+ },
+ "DoorThick": {
+  "value": 0.875,
+  "note": "frame thickness"
+ },
+ "FrameWidth": {
+  "value": 2.0,
+  "note": "stile and rail width"
+ },
+ "TenonLength": {
+  "value": 0.875,
+  "note": "integral tenon length (mortise 15/16 fits the 1 in flute of the E218)"
+ },
+ "TenonThick": {
+  "value": 0.3125,
+  "note": "tenon thickness"
+ },
+ "Shoulder": {
+  "value": 0.375,
+  "note": "tenon edge shoulder (tenon width = FrameWidth - 2 x Shoulder)"
+ },
+ "MortiseExtra": {
+  "value": 0.0625,
+  "note": "mortise deeper than the tenon (glue room)"
+ },
+ "Fit": {
+  "value": 0.005,
+  "note": "mortise clearance each side"
+ },
+ "Rabbet": {
+  "value": 0.4375,
+  "note": "panel rabbet width into the frame"
+ },
+ "Lip": {
+  "value": 0.25,
+  "note": "front lip in front of the panel rabbet"
+ },
+ "PanelThick": {
+  "value": 0.5,
+  "note": "panel tongue thickness"
+ },
+ "FieldRise": {
+  "value": 0.1875,
+  "note": "raised field height in front of the tongue"
+ },
+ "FieldBevel": {
+  "value": 0.875,
+  "note": "raised field bevel width"
+ },
+ "FieldMargin": {
+  "value": 0.0625,
+  "note": "field bevel starts this far inside the frame opening"
+ },
+ "MoveCoef": {
+  "value": 0.011,
+  "note": "panel movement allowance per inch of width (pine 0.0022 x 5 % MC swing)"
+ },
+ "PanelEndGap": {
+  "value": 0.0625,
+  "note": "panel clearance top and bottom (grain runs vertical: little movement)"
+ },
+ "CarvingWidth": {
+  "value": 3.6365,
+  "note": "carved relief width (door try 1 heightmap)"
+ },
+ "CarvingHeight": {
+  "value": 11.25,
+  "note": "carved relief height"
+ }
+}

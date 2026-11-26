@@ -1,0 +1,41 @@
+{
+ "kind": "vector_job",
+ "name": "REVIEW ONLY, NOT FOR MACHINE - cards2 round",
+ "units": "in",
+ "material": "pine",
+ "stock": {
+  "w": 6.0,
+  "h": 9.42477796076938,
+  "t": 1.5,
+  "x": 0.0,
+  "y": 0.0
+ },
+ "holddown": {
+  "kind": "screws",
+  "points": [],
+  "r": 0.25
+ },
+ "objects": [],
+ "ops": [
+  {
+   "type": "rotary3d",
+   "objects": [],
+   "label": "Rotary Projection",
+   "face": "top",
+   "file": "{STORE}\\REVIEW ONLY NOT FOR MACHINE - cards2 round\\assets\\rotary_84b51a8c20.npy",
+   "id": "op1"
+  }
+ ],
+ "cam": {
+  "overrides": {
+   "op1": {
+    "deep_rough_tool": 0
+   }
+  },
+  "date": "11-17-2026"
+ },
+ "rotary": {
+  "dia": 3.0,
+  "length": 6.0
+ }
+}

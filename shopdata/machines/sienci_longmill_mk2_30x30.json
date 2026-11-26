@@ -1,0 +1,63 @@
+{
+  "id": "sienci_longmill_mk2_30x30",
+  "short": "LongMill",
+  "name": "Sienci Labs LongMill MK2 30x30 (GRBL / SLB)",
+  "version": 1,
+  "units": "in",
+  "controller": "Sienci LongBoard / SLB GRBL 1.1 (gSender, inch)",
+  "post": "grbl_inch",
+  "extension": ".nc",
+  "cutting_area": {
+    "x": 31.25,
+    "y": 33.25,
+    "z": 4.5,
+    "note": "Sienci LongMill MK2 30 x 30 in"
+  },
+  "spindle": {
+    "kw": 0.9,
+    "max_rpm": 24000,
+    "program_dwell": "G4 P1.5 (seconds)"
+  },
+  "words": {
+    "supported_g": [
+      "G0",
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "G17",
+      "G18",
+      "G19",
+      "G20",
+      "G21",
+      "G28",
+      "G53",
+      "G54",
+      "G55",
+      "G56",
+      "G57",
+      "G58",
+      "G59",
+      "G90",
+      "G91",
+      "G94"
+    ],
+    "supported_m": [
+      "M0",
+      "M3",
+      "M5",
+      "M6",
+      "M8",
+      "M9",
+      "M30"
+    ],
+    "work_offsets": [
+      "G54",
+      "G55",
+      "G56",
+      "G57",
+      "G58",
+      "G59"
+    ]
+  }
+}

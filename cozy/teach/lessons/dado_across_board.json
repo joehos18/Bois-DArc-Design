@@ -1,0 +1,68 @@
+{
+ "title": "Esme: cut a dado across the board",
+ "stem": "Esme Lesson - Cut a Dado",
+ "about": "Lesson 2 of the how-to series (10-23): a 3/4 in wide, 1/4 in deep dado across the 12 x 6 x 3/4 board, 4 in from the end, locked with a dimension. The check proves size, place and depth: 52.875 cu in, centre of mass X 6.034574 Y 3 Z 0.369681 in. Joe can change any line: say = what Esme says, caption = the bar on screen, do = real clicks.",
+ "steps": [
+  {
+   "title": "Welcome",
+   "caption": "Esme - cut a dado across the board",
+   "say": "Hi, I'm Esme. Today we cut a dado across our board: a groove three quarters wide and a quarter deep, four inches from the end, ready for a shelf.",
+   "do": [],
+   "pause": 1.0
+  },
+  {
+   "title": "Where we left off",
+   "caption": "Lesson 1, quickly: the 12 x 6 x 3/4 board",
+   "say": "First, quickly, the board from lesson one: twelve by six by three quarters.",
+   "do": [{"speed": 4},
+          {"click": "sketch.create"}, {"hold": 0.5}, {"pick": {"plane": "XY"}}, {"hold": 0.8},
+          {"click": "sketch.rectangle.two_point"}, {"hold": 0.4}, {"pick": {"sketch_in": [0, 0]}}, {"hold": 0.4},
+          {"type": "12 in"}, {"key": "Tab"}, {"type": "6 in"}, {"hold": 0.3}, {"key": "Enter"}, {"hold": 0.4}, {"key": "Escape"},
+          {"click": "sketch.finish"}, {"hold": 0.8},
+          {"click": "solid.extrude"}, {"hold": 0.8}, {"set": {"Distance": "3/4 in"}}, {"hold": 0.5}, {"click": "dialog:OK"}, {"hold": 1},
+          {"check": {"body": "Body1", "size_in": [12, 6, 0.75]}},
+          {"speed": 1}, {"view": "iso"}, {"hold": 1}]
+  },
+  {
+   "title": "Sketch on the top",
+   "caption": "Create Sketch, then click the top of the board",
+   "say": "A dado starts as a sketch on the face it goes into. Click Create Sketch, then click the top of the board.",
+   "do": [{"click": "sketch.create"}, {"hold": 0.5}, {"pick": {"world_in": [6, 3, 0.75]}}, {"hold": 1.2}]
+  },
+  {
+   "title": "Draw the dado",
+   "caption": "Rectangle: click the edge at 4 in, type 3/4 in, Tab, 6 in, Enter",
+   "say": "Pick the rectangle and click the board's front edge four inches from the end. Type the width, three quarters, Tab, and the length, six inches, all the way across. Enter.",
+   "do": [{"click": "sketch.rectangle.two_point"}, {"hold": 0.5}, {"pick": {"sketch_in": [4, 0]}}, {"hold": 0.5},
+          {"type": "3/4 in"}, {"key": "Tab"}, {"type": "6 in"}, {"hold": 0.5}, {"key": "Enter"}, {"hold": 0.5}, {"key": "Escape"}, {"hold": 0.8}]
+  },
+  {
+   "title": "Lock it in place",
+   "caption": "Dimension: the end to the dado, type 4 in",
+   "say": "Now lock it there. Sketch Dimension: click the corner of the board, click the corner of the dado, place the number, and type four inches. If the board changes later, the dado stays four inches from the end.",
+   "do": [{"click": "sketch.dimension"}, {"hold": 0.5}, {"pick": {"sketch_in": [0, 0]}}, {"hold": 0.4}, {"pick": {"sketch_in": [4, 0]}}, {"hold": 0.4},
+          {"pick": {"sketch_in": [2, 0.6]}}, {"hold": 0.6}, {"type": "4 in"}, {"hold": 0.4}, {"key": "Enter"}, {"hold": 0.8}, {"key": "Escape"}, {"hold": 0.5}]
+  },
+  {
+   "title": "Keep it on the edge",
+   "caption": "Coincident: the dado's corner, then the board's edge",
+   "say": "One more lock: Coincident. Click the dado's corner, then the board's front edge, so it can't slide off. The sketch turns fully defined.",
+   "do": [{"click": "sketch.constraint.coincident"}, {"hold": 0.5}, {"pick": {"sketch_in": [4, 0]}}, {"hold": 0.4}, {"pick": {"sketch_in": [8, 0]}}, {"hold": 0.8},
+          {"key": "Escape"}, {"hold": 0.5}, {"click": "sketch.finish"}, {"hold": 1}]
+  },
+  {
+   "title": "Cut it",
+   "caption": "Extrude: click the dado, Operation Cut, Distance -1/4 in, OK",
+   "say": "Now Extrude. Click inside the dado, set the operation to Cut, and the distance to minus a quarter inch, down into the board. Then OK.",
+   "do": [{"click": "solid.extrude"}, {"hold": 0.8}, {"pick": {"world_in": [4.375, 3, 0.75]}}, {"hold": 0.6},
+          {"choose": ["Operation", "Cut"]}, {"hold": 0.6}, {"set": {"Distance": "-1/4 in"}}, {"hold": 0.8}, {"click": "dialog:OK"}, {"hold": 1},
+          {"view": "iso"}, {"hold": 1}]
+  },
+  {
+   "title": "Check it",
+   "caption": "Dado 3/4 wide x 1/4 deep, 4 in from the end",
+   "say": "There's our dado: three quarters wide, a quarter deep, four inches from the end, all the way across. Next time we'll send it to Cozy CAM and make the program.",
+   "do": [{"check": {"body": "Body1", "size_in": [12, 6, 0.75], "volume_in3": 52.875, "center_in": [6.034574, 3.0, 0.369681]}}, {"hold": 2}]
+  }
+ ]
+}

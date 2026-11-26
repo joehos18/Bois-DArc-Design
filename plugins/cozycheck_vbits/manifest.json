@@ -1,0 +1,4 @@
+{"name": "cozycheck_vbits", "version": "1.0", "author": "Rowan", "api": "1",
+ "adds": ["check"], "menu": "Verify", "label": "CozyCheck (+ V-bits)",
+ "description": "CozyCheck exactly as it is (/path/to/workspace/Claude/cozycheck/cozycheck.py, read-only import), plus the cone shape of the V-bits it does not know yet (passed in per job: dia + included angle), so V-carve programs get the full wood simulation: rapids into wood, bit load, plunges, floor, keep-outs, time, picture. Nothing in cozycheck.py is changed.",
+ "entry": "plugin:run", "permissions": ["read_model", "write_files"], "time_limit_s": 3600}
