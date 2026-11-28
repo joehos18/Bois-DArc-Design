@@ -236,6 +236,17 @@ def import_pasted_tools(self, text=None, pack=None):
     from ..libs import shop as SH
     from ..post import hobby as HB
     if pack:
+        pack_key = str(pack).strip().lower().replace("-", "_").replace(" ", "_")
+        pack_aliases = {
+            "idc": "idc_essential_starter",
+            "idc_woodcraft": "idc_essential_starter",
+            "idc_starter": "idc_essential_starter",
+            "cic": "cic_basic_shop_pack",
+            "cutting_it_close": "cic_basic_shop_pack",
+            "spetool": "spetool_3d_relief_pack",
+            "spetool_3d": "spetool_3d_relief_pack",
+        }
+        pack = pack_aliases.get(pack_key, pack)
         if pack not in HB.MAKER_BIT_PACKS:
             raise KeyError(f"unknown bit pack {pack!r} (choose {', '.join(sorted(HB.MAKER_BIT_PACKS))})")
         parsed = [dict(t) for t in HB.MAKER_BIT_PACKS[pack]["tools"]]

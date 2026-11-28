@@ -68,7 +68,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bois-darc-design"
-version = "0.51.1"
+version = "0.51.2"
 description = "Bois D'Arc Design - local-first parametric CAD, woodworking CAM, nesting, and FEA engine"
 readme = "README.md"
 requires-python = ">=3.11"
