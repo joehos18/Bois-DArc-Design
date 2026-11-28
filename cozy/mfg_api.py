@@ -98,7 +98,7 @@ def holddown_keepouts(kind, stock, bed, points=None, r=None):
 
 
 def mfg_setup(self, doc, w=None, h=None, t=None, material="pine", x=2.0, y=2.0, holddown="screws", points=None, r=None, rotary=None,
-              date=None, part=None):
+              date=None, part=None, machine=None):
     """create or change the MANUFACTURE setup of a job: the blank w x h x t (inches or fractions), its front-left corner x, y off the
     fences (G54 = the front-left FENCE corner, Z0 = the blank top), the hold-down (screws | clamps | vacudogs | maglocks; points in
     blank coordinates, default the shop's places) - or rotary={dia, length} for a round blank on the Revolution. An existing job keeps
@@ -185,10 +185,21 @@ def mfg_setup(self, doc, w=None, h=None, t=None, material="pine", x=2.0, y=2.0, 
             rec["part"] = part_rec
         else:
             rec.pop("part", None)
+    if machine is not None and str(machine).strip():
+        from .post import redline as _RL
+        try:
+            rec["machine"] = _RL.machine_id(machine)
+        except ValueError:
+            from .post import hobby as _HB
+            if _HB.get_preset(str(machine).strip()) is None:
+                raise
+            rec["machine"] = str(machine).strip()
     v, hh, _ = self.store.save_recipe(doc, rec)
     self.store.log(doc, self.caller, "mfg_setup", dict(w=w, h=h, t=t, x=x, y=y, holddown=holddown, rotary=rotary,
-                                                       part=(part_rec or {}).get("label")), before, self._hashes(doc))
+                                                       machine=rec.get("machine"), part=(part_rec or {}).get("label")), before, self._hashes(doc))
     out = dict(doc=doc, version=v, stock=rec["stock"], holddown=rec["holddown"], rotary=rec.get("rotary"))
+    if rec.get("machine"):
+        out["machine"] = rec["machine"]
     if rec.get("part"):
         out["part"] = {k: v for k, v in rec["part"].items() if k != "rows"}
     if moved:

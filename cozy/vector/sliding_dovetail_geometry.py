@@ -157,7 +157,150 @@ def _capsule(f, feats, origin, run, across, into, start, depth, c):
                 extent=depth+1,direction=sg)
 
 
+def _single_socket(d, socket, tail, feats):
+    """Parse a single-step 14-deg drafted swept T10 Combine Cut socket (SolidCore v0.50.0+)."""
+    _require(socket.get('operation') == 'cut' and socket.get('target') == socket['body'] and not socket.get('keep_tools', False),
+             'the stopped socket Combine Cut must consume its cutter on the socket body')
+    _require(tail.get('operation') == 'join' and tail['body'] in (tail.get('targets') or tail.get('participants') or []),
+             'the named tail loft does not join its body')
+    ts = _sections(tail, feats)
+    (to, into, across), tp = ts[0]
+    (te, tx, ty), ep = ts[1]
+    _close(tx, into, 'the tail section planes disagree')
+    _close(ty, across, 'the tail section planes disagree')
+    run = (te - to) / np.linalg.norm(te - to)
+    _close([np.dot(run, into), np.dot(run, across)], [0, 0], 'the tail loft runs obliquely to its sections')
+    td, tn0, tw0 = _tail_section(tp)
+    td1, tn1, tw1 = _tail_section(ep)
+    _close(td1, td, 'the tail depth changes along its run')
+
+    tools = socket.get('tools') or []
+    _require(len(tools) == 1, 'the stopped socket must have one drafted cutter')
+    matches = [g for g in feats.values() if g.get('type') == 'extrude' and tools[0] in (g.get('body_names') or [g.get('name')])]
+    _require(len(matches) == 1, 'the stopped socket cutter is missing')
+    cutter = matches[0]
+    sk = feats[cutter['sketch']]
+    _require(_all_profiles(cutter), 'the stopped socket cutter must use its complete profile')
+    so, sx, sy = _plane(sk)
+    _close(sx, run, 'the socket cutter run direction disagrees with the tail')
+    _close(sy, across, 'the socket cutter across direction disagrees with the tail')
+    _close(so + into, to, 'the socket cutter origin does not sit at the tail front turnaround')
+    ext = cutter.get('extent') or {}
+    _require(not any(ext.get(k) for k in ('distance2', 'start_offset', 'through_all', 'to', 'from', 'to_offset')),
+             'the socket cutter extent contains an unsupported offset or second side')
+    draft = ext.get('taper', cutter.get('taper'))
+    _require(draft is not None and abs(float(str(draft).removesuffix('deg').strip()) - 14) < 1.e-9,
+             'the stopped socket cutter does not have the T10 14-degree draft')
+    _require(cutter.get('operation') == 'new_body', 'the socket cutter is not a separate consumed cutter body')
+    D = _mm(ext['distance']) - 1.0
+    _require(D > 0, 'the stopped socket depth must be positive')
+    sg = 1 if ext.get('direction') == 'positive' else -1 if ext.get('direction') == 'negative' else 0
+    _close(sg * np.cross(sx, sy), into, 'the socket cutter extrudes away from the socket floor')
+
+    # Recover board front along `run` from the socket body's base box or evaluated bbox
+    body_name = socket['body']
+    b_lo = b_hi = None
+    for b in d.get('bodies') or []:
+        if b.get('name') == body_name and b.get('bbox_min') is not None and b.get('bbox_max') is not None:
+            b_lo, b_hi = np.asarray(b['bbox_min'], float), np.asarray(b['bbox_max'], float)
+            break
+    if b_lo is None:
+        for f in d.get('features') or []:
+            if f.get('type') == 'box' and body_name in (f.get('body_names') or [f.get('name')]):
+                o0 = np.asarray([_mm(v) for v in (f.get('corner') or f.get('origin') or [0, 0, 0])], float)
+                sz = np.asarray([_mm(f['length']), _mm(f['width']), _mm(f['height'])], float)
+                b_lo, b_hi = o0, o0 + sz
+                break
+    _require(b_lo is not None, 'cannot find socket body bounds for stopped socket front')
+    corners = np.array([[x, y, z] for x in (b_lo[0], b_hi[0]) for y in (b_lo[1], b_hi[1]) for z in (b_lo[2], b_hi[2])], float)
+    front_proj = float(np.min(corners @ run))
+    S = float(np.dot(to, run) - front_proj)
+    origin = to - S * run
+    B = float(np.dot(te - origin, run))
+    _require(B > S + EPS and S >= 0.25 * MM + EPS, 'the stopped joint has no valid contact run')
+
+    m = (tn1 - tn0) / (2 * (B - S))
+    q = math.hypot(1, m)
+    taper = 2 * m * (B - S)
+    _require(m >= -EPS, 'the taper narrows toward the insertion back')
+    fit = D - td
+    _require(-EPS <= fit <= 0.03 * MM + EPS, 'the socket and tail do not have a valid floor fit')
+    N = tn1 + 2 * fit
+    c = (N - taper) / 2 - (0.25 * MM - D * TAN) * q
+    _require(c >= -EPS and tn0 >= 0.125 * MM - EPS, 'the taper is too narrow for T10')
+    c = 0.0 if abs(c) <= EPS else c
+    for s_val, P in ((S, tp), (B, ep)):
+        h = (N - 2 * fit - taper + 2 * m * (s_val - S)) / 2
+        w = h + td * TAN * q
+        _polygon(P, [[-1, -h], [0, -h], [td, -w], [td, w], [0, h], [-1, h]], 'the tail flanks do not match the normal T10 taper and fit')
+
+    # Verify the single-sketch swept T10 arcs and flanks at z = -1
+    rho = 0.25 * MM - (D + 1.0) * TAN
+    xt = -rho * m / q
+    yt = c + rho / q
+    e_loc = (B + 1.0) - S
+    yb = c + m * e_loc + rho * q
+    pts = np.asarray([p['pos'] for p in sk['sketch']['points']], float)
+    curves = [g for g in sk['sketch']['curves'] if not g.get('construction') and not g.get('centerline')]
+    arcs = [g for g in curves if g.get('type') == 'arc']
+    lines = [g for g in curves if g.get('type') == 'line']
+    _require(len(arcs) == (2 if c > EPS else 1) and len(lines) == (4 if c > EPS else 3) and len(curves) == len(arcs) + len(lines),
+             'the stopped socket sketch does not match the swept T10 arc + flank outline')
+    for arc in arcs:
+        C, A, Bpt = (pts[arc[k]] for k in ('c', 'a', 'b'))
+        _require(abs(C[0]) < EPS and abs(abs(C[1]) - c) < EPS, 'socket end arc has wrong centre')
+        _require(abs(np.linalg.norm(A - C) - rho) < EPS and abs(np.linalg.norm(Bpt - C) - rho) < EPS, 'socket end arc has wrong radius')
+    _seg_key = lambda seg: tuple(round(v, 4) for p in seg for v in p)
+    _norm_seg = lambda a, b: (a, b) if (round(a[0], 4), round(a[1], 4)) <= (round(b[0], 4), round(b[1], 4)) else (b, a)
+    expected_lines = sorted([
+        _norm_seg((xt, -yt), (e_loc, -yb)),
+        _norm_seg((e_loc, -yb), (e_loc, yb)),
+        _norm_seg((e_loc, yb), (xt, yt)),
+    ] + ([_norm_seg((-rho, c), (-rho, -c))] if c > EPS else []), key=_seg_key)
+    actual_lines = sorted((_norm_seg(tuple(pts[ln['a']]), tuple(pts[ln['b']])) for ln in lines), key=_seg_key)
+    _close(actual_lines, expected_lines, 'the stopped socket flanks do not match the exact normal T10 sweep')
+
+    capsule = dict(centres=[[S, -c], [S, c]], radius_floor=0.25 * MM, radius_mouth=0.25 * MM - D * TAN, draft=14.0,
+                   extent=D + 1.0, direction=sg)
+    from .sliding_dovetail_sweep import insertion_check
+    certificate_halves = []
+    for half, dep, nk in (('socket', D, N), ('tail', td, N - 2 * fit)):
+        certificate_halves.append(dict(half=half, L=B / MM, start=S / MM, stop=(S - 0.25 * MM) / MM,
+                                       taper=taper / MM, stopped=True, tapered=taper > EPS, depth=dep / MM,
+                                       neck=nk / MM, wide=(nk + 2 * dep * TAN * q) / MM, fit=max(fit, 0) / MM))
+    certificate = insertion_check(*certificate_halves)
+    _require(certificate['pass_'], 'the recovered joint fails exact insertion: ' + '; '.join(certificate['fails']))
+    common = dict(variant=1, stopped=True, tapered=taper > EPS, start=S, stop=S - 0.25 * MM,
+                  taper=taper, run_length=B, fit=max(fit, 0), run_dir=run, depth_dir=into, across_dir=across, origin=origin,
+                  capsule=capsule, contact_length=B - S, centre_front=c, normal_factor=q, insertion_check=certificate)
+
+    # Synthesize socket section_planes / section_outlines at z=-1 and z=D matching the analytic loft
+    ss_planes = [origin - into, origin + D * into]
+    ss_outlines = []
+    for z, pl_o in ((-1.0, ss_planes[0]), (D, ss_planes[1])):
+        rz = 0.25 * MM - (D - z) * TAN
+        fz = S - rz * m / q
+        ez = B + 1.0
+        hz = lambda s_v: c + m * (s_v - S) + rz * q
+        poly = [[fz, -hz(fz)], [ez, -hz(ez)], [ez, hz(ez)], [fz, hz(fz)]]
+        ss_outlines.append([(pl_o + run * p[0] + across * p[1]).tolist() for p in poly])
+
+    result = {}
+    for f, dep, nk in ((socket, D, N), (tail, td, N - 2 * fit)):
+        primary = [f]
+        result[f['body']] = [dict(
+            common, half=f['half'], name=f['name'], other=f['other'], depth=dep, neck=nk,
+            body_history_exclusive=_exclusive_history(d, f['body'], primary),
+            wide=nk + 2 * dep * TAN * q, transform=_transfer(d, f['body']),
+            section_planes=[p.tolist() for p in ss_planes] if f['half'] == 'socket' else [z[0][0].tolist() for z in ts],
+            section_outlines=ss_outlines if f['half'] == 'socket' else [[(o + x * p[0] + y * p[1]).tolist() for p in pts_]
+                                                                         for ((o, x, y), pts_) in ts])]
+    return result
+
+
 def _pair(d, socket, tail, feats):
+    if socket.get('type') == 'combine':
+        return _single_socket(d, socket, tail, feats)
     _require(socket.get('operation')=='cut' and socket['body'] in (socket.get('targets') or socket.get('participants') or []),
              'the named socket loft does not cut its body')
     _require(tail.get('operation')=='join' and tail['body'] in (tail.get('targets') or tail.get('participants') or []),
@@ -244,16 +387,16 @@ def from_export(d):
     # also retains a blocking result if one primary loft has gone missing.
     bases=set()
     for f in candidates:
-        if f.get('type')=='loft' or f.get('type')=='extrude' and f.get('operation') in ('cut','join'):
+        if f.get('type')=='loft' or f.get('type')=='extrude' and f.get('operation') in ('cut','join') or (f.get('type')=='combine' and f.get('operation')=='cut' and f['half']=='socket'):
             bases.add(f['name'])
             opposite='tail' if f['half']=='socket' else 'socket'
             bases.add(f"{f['other']}:{opposite}_{f['body']}")
-    helpers={base+suffix for base in bases for suffix in ('_sketch','_0_sketch','_1_sketch','_end_sketch','_end_cutter','_end')}
+    helpers={base+suffix for base in bases for suffix in ('_sketch','_cutter','_0_sketch','_1_sketch','_end_sketch','_end_cutter','_end')}
     out={}; done=set()
     for f in candidates:
         if f['name'] in helpers:
             continue
-        if f.get('type')=='loft':
+        if f.get('type')=='loft' or (f.get('type')=='combine' and f.get('operation')=='cut' and f['half']=='socket'):
             named.append(f)
             continue
         if f.get('type')=='extrude':

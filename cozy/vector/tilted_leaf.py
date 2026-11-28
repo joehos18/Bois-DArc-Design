@@ -982,8 +982,11 @@ def plan(cozy, doc, r=None):
 
 
 def _plan(cozy, doc, r, cfg):
+    from ..post import redline as _RL
     from ..post.masso import program_name
     from ..units import frac
+    if _RL.machine_id(r.get("machine")) == _RL.TANGO_ID:
+        raise ValueError("Tilted-leaf joinery runs on Cash only (Cash has the folding vertical leaf; Tango has a fixed table)")
     tl = r["tilted"]
     from .. import rundate as _RD
     date = r.get("cam", {}).get("date") or _RD.job_date()  # (DATE-1: the run's date)

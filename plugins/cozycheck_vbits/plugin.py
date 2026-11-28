@@ -42,7 +42,10 @@ def run(ctx):
             if f:
                 j["stock"]["initial"] = cozycheck.load_initial(f)
     else:
-        import cozycheck
+        try:
+            import cozycheck
+        except ModuleNotFoundError:
+            from cozy.cam import cozycheck_m4 as cozycheck
         from cozy.post import redline as _RL                    # TASK_011: a Tango .ngc is read through its checker view (same
         for k, j in enumerate(ctx.inputs["jobs"]):              # cut, same name; G53 machine-top retract + G4 seconds said in
             for pj in j.get("programs", []):                    # Masso words) - cozycheck.py stays untouched

@@ -398,10 +398,28 @@ def helper_op(cozy, recipe, op, vectors):
     if t == "profile":
         raw = op.get("depth")
         through = raw in (None, "") or _size(raw) >= T
-        eff["tool"] = int(op.get("tool") or (5 if through else 2))
-        why["tool"] = ("T5 1/4 compression: a through cut-out - clean top AND bottom edge in pine (shop cut-out bit)" if eff["tool"] == 5 and not op.get("tool")
-                       else "T2 1/4 upcut: a part-depth profile, chips lift out" if not op.get("tool") else f"asked for T{eff['tool']}")
         eff["depth"] = round(T + 0.035, 4) if through else _size(raw)
+        if op.get("tool"):
+            eff["tool"] = int(op["tool"])
+            why["tool"] = f"asked for T{eff['tool']}"
+        elif through:
+            if eff["depth"] <= B.reach(5) + 1e-6:
+                eff["tool"] = 5
+                why["tool"] = "T5 1/4 compression: a through cut-out - clean top AND bottom edge in pine (shop cut-out bit)"
+            else:
+                eff["tool"] = 1
+                why["tool"] = (f"T1 1/2 compression (3 in flute): through cut {_frac_in(eff['depth'])} is deeper than T5's 1 in flute "
+                               "- clean top AND bottom edge on thick stock")
+        else:
+            if eff["depth"] <= B.reach(2) + 1e-6:
+                eff["tool"] = 2
+                why["tool"] = "T2 1/4 upcut: a part-depth profile, chips lift out"
+            elif eff["depth"] <= B.reach(3) + 1e-6:
+                eff["tool"] = 3
+                why["tool"] = f"T3 1/4 upcut (2 in flute): profile {_frac_in(eff['depth'])} deep is past T2's 1 in flute"
+            else:
+                eff["tool"] = 1
+                why["tool"] = f"T1 1/2 compression (3 in flute): profile {_frac_in(eff['depth'])} deep is past T3's 2 in flute"
         why["depth"] = (f"through: stock {_frac_in(T)} + 0.035 in into the spoilboard so the part comes free (the floor CozyCheck allows)" if through
                         else f"depth {_frac_in(eff['depth'])} (drawn)")
         eff["side"] = op.get("side", "outside")
@@ -419,12 +437,22 @@ def helper_op(cozy, recipe, op, vectors):
         why["ramp"] = f"ramp down along {_frac_in(eff['ramp'])} of the path instead of plunging: no plunge mark on the edge" if eff["ramp"] else "plunge"
         f, src = B.feeds(cozy.shop, eff["tool"], "profile", mat)
     elif t == "pocket":
-        eff["tool"] = int(op.get("tool") or 2)
-        why["tool"] = "T2 1/4 upcut: the shop pocket bit (chips lift out of the pocket)" if not op.get("tool") else f"asked for T{eff['tool']}"
         eff["depth"] = _size(_need(op, "depth", "a pocket needs its depth (3/16, 1/4 ...)"))
         why["depth"] = f"pocket depth {_frac_in(eff['depth'])} (drawn)"
         if eff["depth"] >= T:
             raise ValueError(f"{op['id']}: a pocket {_frac_in(eff['depth'])} deep in {_frac_in(T)} stock goes through - use a profile")
+        if op.get("tool"):
+            eff["tool"] = int(op["tool"])
+            why["tool"] = f"asked for T{eff['tool']}"
+        elif eff["depth"] <= B.reach(2) + 1e-6:
+            eff["tool"] = 2
+            why["tool"] = "T2 1/4 upcut: the shop pocket bit (chips lift out of the pocket)"
+        elif eff["depth"] <= B.reach(3) + 1e-6:
+            eff["tool"] = 3
+            why["tool"] = f"T3 1/4 upcut (2 in flute): pocket {_frac_in(eff['depth'])} deep is past T2's 1 in flute"
+        else:
+            eff["tool"] = 1
+            why["tool"] = f"T1 1/2 compression (3 in flute): pocket {_frac_in(eff['depth'])} deep is past T3's 2 in flute"
         eff["strategy"] = op.get("strategy", "offset")
         eff["angle"] = float(op.get("angle", 0.0))
         why["strategy"] = ("offset rings from the centre out, linked inside the pocket: the wall is cut last and climb" if eff["strategy"] == "offset"

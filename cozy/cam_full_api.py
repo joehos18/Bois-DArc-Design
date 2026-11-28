@@ -126,7 +126,8 @@ def cam_nc_combine(self, doc, name, folder):
     shop's own tool-change block (T# M6 / S M3 / G4 P2000 / G54) and closed by the spindle stop + Z home. Written with a READ FIRST to a
     River / TEST folder, never the stick."""
     from .cam_more_api import _no_stick
-    from .post.masso import MassoPost, comment, program_name
+    from .post.masso import comment, program_name
+    from .post import redline as _RL
     from .vector import workspace as W
     rec = self.store.recipe(doc)
     ops = rec.get("cam", {}).get("nc_programs", {}).get(name)
@@ -147,7 +148,15 @@ def cam_nc_combine(self, doc, name, folder):
     if bad:
         raise ValueError(f"NC program {name}: not green yet: {bad}")
     import hashlib
-    post = MassoPost(self.shop.machine())
+    mach_id = W.job_machine(rec)
+    tango = mach_id == _RL.TANGO_ID
+    mach_rec = self.shop.machine(mach_id) if hasattr(self.shop, "machine") else None
+    post = _RL.post_for(mach_rec or mach_id)
+    head_prefix = ["G90 G94 G17", "G20", "G53 G0 Z0."] if tango else ["G90 G94 G17", "G20", "G28 G91 Z0.", "G90"]
+    tail_suffix = ["M5", "G53 G0 Z0.", "M30"] if tango else ["M5", "G28 G91 Z0.", "G90", "M30"]
+    tc_close = ["M5", "G53 G0 Z0."] if tango else ["M5", "G28 G91 Z0.", "G90"]
+    pre_len = len(head_prefix)
+    tail_len = len(tail_suffix) + 1  # +1 for retract G0 Z<safe>
     out, sections = None, []
     for k, (s, q) in enumerate(sel):
         f = (st.get(q["id"]) or {}).get("file")
@@ -157,11 +166,11 @@ def cam_nc_combine(self, doc, name, folder):
             g54 = L.index("G54")
         except ValueError:
             raise ValueError(f"{q['label']}: not a program of our post (no G54 line)")
-        if not (g54 >= 7 and L[g54 - 7:g54 - 3] == ["G90 G94 G17", "G20", "G28 G91 Z0.", "G90"] and L[g54 - 3].endswith(" M6")
-                and L[g54 + 1].startswith("G0 Z") and L[-5].startswith("G0 Z") and L[-4:] == ["M5", "G28 G91 Z0.", "G90", "M30"]):
+        if not (g54 >= pre_len + 3 and L[g54 - (pre_len + 3):g54 - 3] == head_prefix and L[g54 - 3].endswith(" M6")
+                and L[g54 + 1].startswith("G0 Z") and L[-tail_len].startswith("G0 Z") and L[-(tail_len - 1):] == tail_suffix):
             raise ValueError(f"{q['label']}: not the shape our post writes - refused")
-        head, body = L[:g54 - 7], L[g54 + 2:-5]
-        tc = L[g54 - 3:g54 + 2]                              # T# M6 / S#### M3 / G4 P2000 / G54 / G0 Z<safe>: the shop's tool change
+        head, body = L[:g54 - (pre_len + 3)], L[g54 + 2:-tail_len]
+        tc = L[g54 - 3:g54 + 2]                              # T# M6 / S#### M3 / G4 P... / G54 / G0 Z<safe>: the shop's tool change
         sections.append(dict(program=os.path.basename(f), sha256=hashlib.sha256(raw.encode("ascii")).hexdigest(), tool=q["tool"],
                              lines=len(body), masso_min=q.get("masso_min")))
         if out is None:
@@ -169,27 +178,33 @@ def cam_nc_combine(self, doc, name, folder):
             out += [comment(f"SECTION {i + 1}: {os.path.basename((st.get(qq['id']) or {}).get('file'))} - T{qq['tool']}")
                     for i, (_, qq) in enumerate(sel)]
             out += [x for x in head if x.startswith("(") and not x.startswith("(TOOL T")][2:]     # (each SECTION line names its bit)
-            out += ["G90 G94 G17", "G20", "G28 G91 Z0.", "G90"]
+            out += list(head_prefix)
         out += [comment(f"SECTION {k + 1} of {len(sel)}: {q['label']} - change to T{q['tool']}")] + tc + body
-        out += [L[-5], "M5", "G28 G91 Z0.", "G90"]          # retract, spindle off, Z home: the tool change spot
+        out += [L[-tail_len]] + list(tc_close)              # retract, spindle off, Z home: the tool change spot
     out += ["M30"]
     probs = post.check(out)
     if probs:
         raise RuntimeError(f"NC program {name}: the post check refused the joined file: {probs[:4]}")
     os.makedirs(dest, exist_ok=True)
-    fname = program_name(f"{rec['name']} {name} All Tools", date=(rec.get("cam", {}).get("date")))
+    fname = program_name(f"{rec['name']} {name} All Tools", date=(rec.get("cam", {}).get("date")), machine=W.name_machine(rec))
     path = os.path.join(dest, fname)
     with open(path, "w", encoding="ascii", newline="\n") as f:
         f.write("\n".join(out) + "\n")
+    if tango:
+        rprobs = _RL.check_file(path, mach_rec or mach_id)
+        if rprobs:
+            os.remove(path)
+            raise RuntimeError(f"NC program {name}: Redline gate refused the joined file: {rprobs[:4]}")
+    ctrl = "Redline HMI" if tango else "Masso"
     rf = os.path.join(dest, os.path.splitext(fname)[0] + " - READ FIRST.txt")
     with open(rf, "w", encoding="utf-8") as f:
         f.write(f"{fname}\n\nONE file with {len(sel)} programs of NC program '{name}' and a tool change before each.\n"
                 "Each section is the program that passed our own audit + CozyCheck, byte for byte (sha256 below); CozyCheck itself checks one "
-                "tool per file, so check the sections there, not this file.\nAt each tool change the Masso stops (M6): change the bit, let the "
+                f"tool per file, so check the sections there, not this file.\nAt each tool change the {ctrl} stops (M6): change the bit, let the "
                 "auto tool zero run, then cycle start.\n\n")
         for i, sc in enumerate(sections, 1):
             f.write(f"{i}. T{sc['tool']}  {sc['program']}  {sc['lines']} lines  ~{sc['masso_min']} min  sha256 {sc['sha256'][:16]}\n")
-    return dict(file=path, read_first=rf, sections=sections, lines=len(out))
+    return dict(file=path, read_first=rf, sections=sections, lines=len(out), machine=_RL.machine_short(mach_id))
 
 
 # ------------------------------------------------------------------------------------------------ batch 6: templates from the window
